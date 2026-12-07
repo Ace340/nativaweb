@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { isShopEnabled } from "@/lib/flags";
 import { VariantPicker } from "@/components/shop/variant-picker";
 import { ShopHeader } from "@/components/shop/shop-header";
 import { formatPriceRange } from "@/components/shop/format-price";
@@ -99,6 +100,12 @@ function ProductGallery({ product }: { product: CatalogProduct }) {
 }
 
 export default async function ProductDetailPage({ params }: ProductDetailPageProps) {
+  // Direct Channel gate (ADR-0002): while the shop is disabled the live
+  // site is Etsy-led; send shoppers to the landing page's products section.
+  if (!isShopEnabled()) {
+    redirect("/#products");
+  }
+
   const { handle } = await params;
   const product = await getProductByHandle(handle);
 

@@ -19,7 +19,7 @@ export function FAQSection() {
       <SectionHeading
         label="FAQ"
         title="Common questions answered"
-        description="No checkout system, just clean navigation to Amazon with all the reassurances built-in."
+        description="Checkout happens on Etsy, with the reassurance of reviews and buyer protection built-in."
       />
       <div className="space-y-4">
         {faqs.map((faq) => (
