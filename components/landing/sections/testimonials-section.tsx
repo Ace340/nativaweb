@@ -19,7 +19,7 @@ export function TestimonialsSection() {
       <SectionHeading
         label="Testimonials"
         title="Reviews that reinforce trust"
-        description="Authentic anecdotes from creatives who bought the duo on Amazon and elevated their spaces."
+        description="Authentic anecdotes from creatives who bought the duo on Etsy and elevated their spaces."
       />
       <div className="grid gap-6 md:grid-cols-3">
         {testimonials.map((testimonial) => (

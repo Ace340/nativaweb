@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { isShopEnabled } from "@/lib/flags";
 import { getCatalog } from "@/lib/shopify/products";
 import { CatalogGrid } from "@/components/shop/catalog-grid";
 import { ShopHeader } from "@/components/shop/shop-header";
@@ -39,6 +41,12 @@ function ShopComingSoon() {
 }
 
 export default async function ShopPage() {
+  // Direct Channel gate (ADR-0002): while the shop is disabled the live
+  // site is Etsy-led; send shoppers to the landing page's products section.
+  if (!isShopEnabled()) {
+    redirect("/#products");
+  }
+
   const products = await getCatalog();
 
   return (

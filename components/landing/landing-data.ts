@@ -1,6 +1,6 @@
 import type { Product } from "@/components/product-card";
 
-export const NAV_LINKS = [
+const NAV_LINKS = [
   { label: "Shop", href: "/shop" },
   { label: "Gallery", href: "#gallery" },
   { label: "Products", href: "#products" },
@@ -9,6 +9,20 @@ export const NAV_LINKS = [
   { label: "FAQ", href: "#faq" },
   { label: "Artisan", href: "#artisan" },
 ] as const;
+
+export type NavLink = (typeof NAV_LINKS)[number];
+
+/**
+ * Primary nav links, filtered by the Direct Channel gate (ADR-0002): the
+ * Shop link only exists while the Shopify shop/cart routes are open —
+ * otherwise the nav renders no commerce link.
+ */
+export function getNavLinks(shopEnabled: boolean): readonly NavLink[] {
+  if (shopEnabled) {
+    return NAV_LINKS;
+  }
+  return NAV_LINKS.filter((link) => link.href !== "/shop");
+}
 
 export const products: Product[] = [
   {
@@ -24,7 +38,8 @@ export const products: Product[] = [
     image:
       "/ambar-front.jpg",
     accent: "Golden style",
-    amazonUrl: "https://www.amazon.com/dp/B08XJG8MQM",
+    etsyUrl:
+      "https://www.etsy.com/ca/listing/4619081135/mustard-handwoven-fique-handbag-artisan",
   },
   {
     id: "frida-bag",
@@ -39,7 +54,8 @@ export const products: Product[] = [
     image:
       "/MainC.jpg",
     accent: "Pink passion",
-    amazonUrl: "https://www.amazon.com/dp/B0897V9HS2",
+    etsyUrl:
+      "https://www.etsy.com/ca/listing/4619057397/handwoven-iraca-palm-bag-fuchsia-summer",
   },
 ];
 

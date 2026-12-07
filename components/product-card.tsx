@@ -12,7 +12,7 @@ export type Product = {
   benefits: string[];
   image: string;
   accent: string;
-  amazonUrl: string;
+  etsyUrl: string;
 };
 
 const cardVariants = {
@@ -23,9 +23,11 @@ const cardVariants = {
 type ProductCardProps = {
   product: Product;
   index: number;
+  /** Renders the quiet "Details" link to the Direct Channel product page (only while the shop routes are open). */
+  showDetails?: boolean;
 };
 
-export function ProductCard({ product, index }: ProductCardProps) {
+export function ProductCard({ product, index, showDetails = false }: ProductCardProps) {
   return (
     <motion.article
       className="flex flex-col gap-6 rounded-3xl border border-[var(--card-border)] bg-[var(--card-bg-light)] p-6 shadow-2xl shadow-black/40"
@@ -67,24 +69,26 @@ export function ProductCard({ product, index }: ProductCardProps) {
       </div>
 
       <div className="mt-auto space-y-3">
+        {/* Etsy Channel CTA (Transition, ADR-0002): Etsy hosts checkout and
+            orders. UTM-tagged so Etsy Stats attributes site-driven sales. */}
         <Button asChild variant="secondary" className="w-full">
           <a
-            href={product.amazonUrl}
+            href={`${product.etsyUrl}?utm_source=nativaweb&utm_medium=product_card`}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full text-center"
           >
-            Buy on Amazon
+            Buy on Etsy
           </a>
         </Button>
-        {/* Transition (GLOSSARY): Direct Channel coexists with the Amazon
-            Channel; the Amazon CTA is removed once Direct sales are stable. */}
-        <Link
-          href="/shop"
-          className="block text-center text-sm font-medium text-[var(--text-muted)] underline-offset-4 transition-colors hover:text-[var(--color-gold)] hover:underline"
-        >
-          or buy direct in our shop
-        </Link>
+        {showDetails ? (
+          <Link
+            href={`/shop/${product.id}`}
+            className="block text-center text-sm font-medium text-[var(--text-muted)] underline-offset-4 transition-colors hover:text-[var(--color-gold)] hover:underline"
+          >
+            Details
+          </Link>
+        ) : null}
       </div>
     </motion.article>
   );

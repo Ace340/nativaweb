@@ -7,14 +7,12 @@ export function CTASection() {
         <div className="space-y-2">
           <p className="text-lg font-semibold text-[var(--text-primary)]">Elevate your Everyday Style</p>
           <p className="text-sm text-[var(--text-muted)]">
-            Find your perfect piece on Amazon: authentic, handcrafted, and ready for you..
+            Find your perfect piece on Etsy: authentic, handcrafted, and ready for you.
           </p>
         </div>
         <div className="mt-4 flex flex-wrap gap-3 lg:mt-0">
           <Button asChild variant="primary" className="w-full lg:w-auto">
-            <a href="https://www.amazon.com/s?rh=n%3A7141123011%2Cp_4%3ANTV&ref=bl_sl_s_sh_web_7141123011" target="_blank" rel="noopener noreferrer">
-              Shop on Amazon
-            </a>
+            <a href="#products">Browse the collection</a>
           </Button>
           <Button asChild variant="ghost" className="w-full lg:w-auto">
             <a href="#faq">Revisit FAQ</a>

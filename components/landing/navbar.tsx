@@ -4,7 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { NAV_LINKS } from "@/components/landing/landing-data";
+import { getNavLinks } from "@/components/landing/landing-data";
+
+type LandingNavbarProps = {
+  /** Direct Channel gate (ADR-0002) — read server-side, passed down. */
+  shopEnabled?: boolean;
+};
 
 function useHideOnScroll(threshold = 48) {
   const [hidden, setHidden] = useState(false);
@@ -29,8 +34,9 @@ function useHideOnScroll(threshold = 48) {
   return hidden;
 }
 
-export function LandingNavbar() {
+export function LandingNavbar({ shopEnabled = false }: LandingNavbarProps) {
   const isHidden = useHideOnScroll();
+  const links = getNavLinks(shopEnabled);
 
   return (
     <nav aria-label="Primary" className="pointer-events-none">
@@ -55,7 +61,7 @@ export function LandingNavbar() {
         </button>
 
         <ul className="hidden flex-1 items-center justify-center gap-6 text-[var(--text-muted)] sm:flex">
-          {NAV_LINKS.map((link) => (
+          {links.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
@@ -68,8 +74,12 @@ export function LandingNavbar() {
         </ul>
 
         <div className="flex shrink-0 items-center gap-3">
+          {/* ADR-0002: Shop links to the Direct Channel while it is open;
+              otherwise it anchors to the landing page's products section. */}
           <Button asChild variant="secondary" className="shrink-0 text-xs">
-            <Link href="/shop">Shop</Link>
+            <Link href={shopEnabled ? "/shop" : "/#products"}>
+              {shopEnabled ? "Shop" : "Products"}
+            </Link>
           </Button>
         </div>
       </div>

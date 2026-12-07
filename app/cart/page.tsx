@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { CartLineRow } from "@/components/cart/cart-line-row";
 import { CartSummary } from "@/components/cart/cart-summary";
 import { ShopHeader } from "@/components/shop/shop-header";
 import { Button } from "@/components/ui/button";
+import { isShopEnabled } from "@/lib/flags";
 import { getCart } from "@/lib/shopify/cart";
 
 export const metadata: Metadata = {
@@ -46,6 +48,12 @@ function EmptyCart() {
  * goes through the format-price helpers.
  */
 export default async function CartPage() {
+  // Direct Channel gate (ADR-0002): while the shop is disabled the live
+  // site is Etsy-led; send shoppers back to the landing page.
+  if (!isShopEnabled()) {
+    redirect("/");
+  }
+
   const cart = await getCart();
   const hasLines = cart !== null && cart.lines.length > 0;
 

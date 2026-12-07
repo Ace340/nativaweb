@@ -1,9 +1,15 @@
 import { Fragment } from "react";
 import Image from "next/image";
-import { Button } from "@/components/ui/button";
-import { NAV_LINKS } from "@/components/landing/landing-data";
+import { getNavLinks } from "@/components/landing/landing-data";
 
-export function FooterSection() {
+type FooterSectionProps = {
+  /** Direct Channel gate (ADR-0002) — read server-side, passed down. */
+  shopEnabled?: boolean;
+};
+
+export function FooterSection({ shopEnabled = false }: FooterSectionProps) {
+  const links = getNavLinks(shopEnabled);
+
   return (
     <footer role="contentinfo" aria-label="Site footer" className="px-6 pb-6 lg:px-8">
       <div className="mx-auto flex max-w-7xl flex-col items-center gap-8 rounded-2xl border border-[rgba(189,188,178,0.25)] bg-[rgba(44,60,20,0.85)] p-8 shadow-2xl shadow-black/50 lg:flex-row lg:items-center lg:justify-between">
@@ -20,7 +26,7 @@ export function FooterSection() {
 
         <nav aria-label="Footer navigation">
           <ul className="flex flex-wrap justify-center gap-6 text-sm text-[var(--text-muted)] lg:flex-nowrap">
-            {NAV_LINKS.map((link, index) => (
+            {links.map((link, index) => (
               <Fragment key={link.href}>
                 <li>
                   <a
@@ -30,25 +36,13 @@ export function FooterSection() {
                     {link.label}
                   </a>
                 </li>
-                {index < NAV_LINKS.length - 1 && (
+                {index < links.length - 1 && (
                   <li className="text-[rgba(189,188,178,0.4)]">|</li>
                 )}
               </Fragment>
             ))}
           </ul>
         </nav>
-
-        <div>
-          <Button asChild variant="secondary">
-            <a
-              href="https://www.amazon.com/s?rh=n%3A7141123011%2Cp_4%3ANTV&ref=bl_sl_s_sh_web_7141123011"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Shop on Amazon
-            </a>
-          </Button>
-        </div>
       </div>
     </footer>
   );

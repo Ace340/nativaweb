@@ -1,25 +1,29 @@
-# NTV Storefront
+# GLOSSARY.md
 
-The domain language of NTV's direct-selling business: catalog, variants, sales channels, and the transition away from Amazon.
+The domain language of NTV's bag business: the catalog, its sales channels, and the current phase in which the website hands online sales off to Etsy while the Direct Channel is being built up.
 
 ## Language
 
 ### Catalog
 
 **Product**:
-A sellable handbag design in the catalog, e.g. "Ambar". Customers never buy a Product directly; they buy one of its Variants.
+A sellable handbag design in the catalog, e.g. "Ambar" or "Frida". Customers never buy a Product directly; they buy one of its Variants.
 _Avoid_: item, bag
 
 **Variant**:
-The buyable form of a Product: a specific color/size combination with its own price and Stock Level.
+The buyable form of a Product: a specific color/size combination with its own price and Stock Level. Every current Product has exactly one Variant.
 _Avoid_: option, SKU
 
 **Catalog**:
-The full set of Products offered on the Direct Channel.
+The full set of Products offered for sale across all channels. Currently two Products: Ambar and Frida.
 _Avoid_: product list, store
 
+**Inventory**:
+The physical goods on hand from which each channel's Stock Levels are set. The business is building up Inventory ahead of the Direct Channel launch.
+_Avoid_: stock, supply
+
 **Stock Level**:
-The tracked quantity of a Variant remaining for sale. Decrements with each sale; a Variant cannot be oversold.
+The tracked quantity of a Variant remaining for sale. Tracked per channel: on the Etsy listing for online sales, in person from home inventory at fairs.
 _Avoid_: inventory count, units left
 
 ### Selling
@@ -38,20 +42,28 @@ _Avoid_: purchase, transaction, sale
 
 ### Channels
 
+**Etsy Channel**:
+Online selling through Etsy listings, with Etsy hosting checkout, payment, and order management. The current online channel.
+_Avoid_: Etsy shop, Etsy store, marketplace
+
 **Direct Channel**:
-Selling on the NTV website itself. Launches in CAD for the Canadian market; fulfillment ships from Canada.
+Selling on the NTV website itself with Shopify-hosted checkout, in CAD, shipping from Canada. In development and dormant on the live site; released when Inventory arrives.
 _Avoid_: online store, website sales
 
+**Fair Sales**:
+Selling Products in person at fairs and markets.
+_Avoid_: pop-up sales, in-person channel
+
 **Amazon Channel**:
-The legacy amazon.com (US) listings. Coexists with the Direct Channel during the Transition, then is removed.
+The retired legacy amazon.com (US) listings and links. Removed from the plan and from the website.
 _Avoid_: the Amazon store
 
 **Transition**:
-The coexistence window in which both channels sell the same Products. Ends when Amazon links are removed and Direct becomes the only channel.
+The current phase in which the Catalog sells through the Etsy Channel while the Direct Channel is prepared. Ends when the Shopify store launches.
 _Avoid_: migration, phased rollout
 
 ### Site
 
 **Landing Page**:
-The story-driven homepage. Remains the homepage after the shop launches; previews the Catalog and links to it.
+The story-driven homepage. Previews the Catalog and links buyers to the Etsy Channel.
 _Avoid_: home page, front page
