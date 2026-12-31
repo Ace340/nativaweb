@@ -12,7 +12,7 @@ import type { CatalogProduct } from "@/types/catalog";
 
 const META_DESCRIPTION_MAX_CHARS = 160;
 const FALLBACK_META_DESCRIPTION =
-  "A handwoven Colombian bag crafted from natural fique fiber by Naitive artisans.";
+  "A Colombian bag crocheted by hand from natural fique fiber.";
 
 /** Shopify-sanitized descriptionHtml → plain text for meta description. */
 function toPlainText(html: string): string {

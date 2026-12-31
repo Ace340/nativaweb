@@ -2,7 +2,7 @@ export const questions = [
   {
     question: "Are the bags really made by hand?",
     answer:
-      "Yes. Each one is made by hand in Colombia with traditional techniques, so every bag varies slightly in pattern and texture.",
+      "Yes. Doña Angélica crochets each one by hand in Colombia, a craft her family practiced before her, so every bag varies slightly in pattern and texture.",
   },
   {
     question: "Can I use one every day?",

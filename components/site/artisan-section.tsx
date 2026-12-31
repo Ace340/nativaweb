@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -87,16 +88,16 @@ export function ArtisanSection() {
         <h2 id="artisan-title" className="nv-h2" data-line>Doña Angélica</h2>
         <p className="nv-artisan-role" data-line>Master Artisan from Cali, Colombia</p>
         <p data-line>
-          She works by hand, one piece at a time. That slow, intentional rhythm gives every bag its character, and the
-          small variations you find in it are her signature.
+          She crochets every Nativa bag herself, one at a time, the way her family did before her. The small variations you
+          find in each one are her signature.
         </p>
-        <a href="#products" className="nv-btn" data-line>See the bags</a>
+        <Link href="/artisan" className="nv-btn" data-line>Read her story</Link>
       </div>
       <div className="nv-print">
         <div className="nv-artisan-photo" data-photo>
           <Image
             src="/artisan.jpg"
-            alt="Doña Angélica, seated and wearing glasses, working natural fiber with a hook, a small bag in progress on her lap"
+            alt="Doña Angélica, seated and wearing glasses, crocheting natural fiber, a small bag in progress on her lap"
             fill
             sizes="(min-width: 56rem) 34rem, 90vw"
           />

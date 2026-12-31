@@ -32,7 +32,7 @@ export const bags: readonly Bag[] = [
     color: "Mustard",
     kind: "Mustard fique handbag",
     description:
-      "A small handbag with a raised, shell-like weave. It hangs from a short handle of large polished beads and ends in a long tassel.",
+      "A small handbag with a raised, shell-like crochet stitch. It hangs from a short handle of large polished beads and ends in a long tassel.",
     facts: [
       { label: "Fiber", value: "Natural fique" },
       { label: "Color", value: "Mustard, from plant dyes" },
@@ -41,9 +41,9 @@ export const bags: readonly Bag[] = [
     ],
     materials: [FIQUE, { name: "Plant dyes", text: "Ambar’s mustard color comes from plants." }, TAGUA, GOLD],
     seo: {
-      title: "Ambar, Handmade Mustard Fique Handbag",
+      title: "Ambar, Mustard Crochet Fique Handbag",
       description:
-        "Ambar is a small mustard handbag made by hand in Colombia from natural fique fiber, with plant dyes, a tagua bead handle and a long tassel. Ships from Canada.",
+        "Ambar is a small mustard handbag crocheted by hand in Colombia from natural fique fiber, with plant dyes, a tagua bead handle and a long tassel. Ships from Canada.",
     },
     scene: {
       src: "/gallery3.jpg",
@@ -51,7 +51,7 @@ export const bags: readonly Bag[] = [
     },
     image: {
       src: "/ambar-front.jpg",
-      alt: "Ambar, a mustard fique handbag with a textured weave, a handle of large amber-colored beads and a tassel",
+      alt: "Ambar, a mustard fique handbag in a textured crochet stitch, a handle of large amber-colored beads and a tassel",
     },
     etsyUrl: "https://www.etsy.com/ca/listing/4619081135/mustard-handwoven-fique-handbag-artisan",
   },
@@ -77,9 +77,9 @@ export const bags: readonly Bag[] = [
       GOLD,
     ],
     seo: {
-      title: "Frida, Handmade Fuchsia Fique Bucket Bag",
+      title: "Frida, Fuchsia Crochet Fique Bucket Bag",
       description:
-        "Frida is a roomy fuchsia bucket bag made by hand in Colombia from natural fique fiber, with plant dyes, a cotton lining and a tagua bead strap. Ships from Canada.",
+        "Frida is a roomy fuchsia bucket bag crocheted by hand in Colombia from natural fique fiber, with plant dyes, a cotton lining and a tagua bead strap. Ships from Canada.",
     },
     image: {
       src: "/MainC.jpg",

@@ -10,7 +10,7 @@ import { getCart } from "@/lib/shopify/cart";
 
 export const metadata: Metadata = {
   title: "Cart — Naitive Handcrafted",
-  description: "Your in-progress selection of handwoven Naitive bags.",
+  description: "Your in-progress selection of handmade Naitive bags.",
   // A per-customer page has no search value.
   robots: { index: false },
 };
@@ -30,7 +30,7 @@ function EmptyCart() {
         Nothing here yet
       </h2>
       <p className="mt-4 text-base leading-relaxed text-[var(--text-muted)]">
-        Every bag is handwoven from natural fique fiber by Colombian artisans.
+        Every bag is crocheted by hand in Colombia from natural fique fiber.
         Find the one that is yours.
       </p>
       <div className="mt-8">

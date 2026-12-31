@@ -23,6 +23,7 @@ First screen, the bags, how it's made, Doña Angélica, bags being worn, reviews
 - No prices on the site (ADR-0002, ADR-0003).
 - Real photographs lead; AI images only as mood pictures.
 - Reviews stay out until the owner confirms where each buyer got their bag. The Etsy shop had no sales or reviews on 30 December 2026, so none may be labelled an Etsy review. No job titles or scores.
+- Owner confirmed (31 December 2026): the bags are crocheted, not woven; Doña Angélica makes every one; the craft is a family heritage; she says making them makes her happy.
 - Owner confirmed: made without machines, plant dyes, tagua beads, gold plating.
 
 ### Reviews on hold
@@ -33,7 +34,7 @@ First screen, the bags, how it's made, Doña Angélica, bags being worn, reviews
 ## Making steps
 Both bags are fique (owner confirmed Frida on 30 December 2026; her Etsy listing still said iraca palm then).
 
-- Shared: cut leaves and extract fibre, wash and dry, spin, dye, weave.
+- Shared: cut leaves and extract fibre, wash and dry, spin, dye, crochet.
 - Ambar finish: beads, gold accent and tassel.
 - Frida finish: beads, cotton lining and gold accent.
 
@@ -48,5 +49,5 @@ Canada first, then the US, in English. Product Pages for each bag plus one artis
 - [x] Bags being worn, questions, closing and footer; Framer Motion removed
 - [ ] Reviews on the Landing Page (waiting on where each buyer got their bag)
 - [x] Product Pages for Ambar and Frida (sizes, shipping times and larger photos still to come)
-- [ ] Artisan and materials page
+- [x] Artisan and materials page; "woven" changed to "crocheted" across the site
 - [ ] SEO and measuring

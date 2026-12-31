@@ -25,6 +25,7 @@ export function SiteFooter({ shopEnabled, instagramUrl }: SiteFooterProps) {
             {bags.map((bag) => (
               <li key={bag.slug}><Link href={`/bags/${bag.slug}`}>{bag.name}</Link></li>
             ))}
+            <li><Link href="/artisan">Doña Angélica</Link></li>
             {shopEnabled ? <li><Link href="/shop">Shop</Link></li> : null}
             <li>
               <a href={`${ETSY_SHOP_URL}?utm_source=nativaweb&utm_medium=footer`} target="_blank" rel="noopener noreferrer">Etsy</a>

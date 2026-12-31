@@ -115,7 +115,10 @@ export default async function BagPage({ params }: BagPageProps) {
             <h2 id="care-title" className="nv-h2">Using and caring for {bag.name}</h2>
             <p>Best for light to moderate use, such as casual outings, beach trips and summer days, rather than heavy loads.</p>
             <p>Spot clean with a soft cloth. To protect the natural fiber, don’t soak it, and keep it away from harsh chemicals and long hours in the sun.</p>
-            <p>Every bag is made by hand, so yours will vary slightly in pattern and texture from the one pictured.</p>
+            <p>
+              <Link href="/artisan" className="nv-link">Doña Angélica</Link> crochets every bag by hand, so yours will vary
+              slightly in pattern and texture from the one pictured.
+            </p>
           </div>
           {bag.scene ? (
             <figure className="nv-print">

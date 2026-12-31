@@ -22,9 +22,9 @@ const STEPS: readonly { title: string; text: string; drawing: Drawing }[] = [
     drawing: drawings.dyeing,
   },
   {
-    title: "Weave the bag",
-    text: "Row by row, the bag takes shape. Small variations in the weave are the artisan’s signature.",
-    drawing: drawings.weaving,
+    title: "Crochet the bag",
+    text: "Row by row, the bag takes shape. Small variations in the stitches are Doña Angélica’s signature.",
+    drawing: drawings.crocheting,
   },
   {
     title: "Finish by hand",

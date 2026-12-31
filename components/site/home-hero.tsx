@@ -131,7 +131,7 @@ export function HomeHero() {
             <Wordmark withEmblem />
           </div>
         </div>
-        <h1 id="hero-title" data-rise>Handbags woven by hand in Colombia.</h1>
+        <h1 id="hero-title" data-rise>Handbags crocheted by hand in Colombia.</h1>
         <p className="nv-lead" data-rise>Slow-made with intention, shaped by ancestral hands.</p>
         <div className="nv-actions" data-rise>
           <a href="#products" className="nv-btn">See the bags</a>
