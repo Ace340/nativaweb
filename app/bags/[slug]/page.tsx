@@ -4,11 +4,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { HangingTag } from "@/components/site/hanging-tag";
 import { SiteFooter } from "@/components/site/site-footer";
+import { StructuredData } from "@/components/site/structured-data";
 import { SiteNav } from "@/components/site/site-nav";
 import { bags, DISPATCH, RETURNS } from "@/lib/bags";
 import { config } from "@/lib/config";
 import { isShopEnabled } from "@/lib/flags";
-import { SITE_NAME } from "@/lib/site";
+import { bagData, pageMetadata } from "@/lib/seo";
 
 type BagPageProps = { params: Promise<{ slug: string }> };
 
@@ -27,20 +28,11 @@ const findBag = async (params: BagPageProps["params"]) => {
 export async function generateMetadata({ params }: BagPageProps): Promise<Metadata> {
   const bag = await findBag(params);
   if (!bag) return {};
-  const url = `/bags/${bag.slug}`;
-  return {
-    title: bag.seo.title,
-    description: bag.seo.description,
-    alternates: { canonical: url },
-    openGraph: {
-      type: "website",
-      siteName: SITE_NAME,
-      url,
-      title: bag.seo.title,
-      description: bag.seo.description,
-      images: [{ url: bag.image.src, alt: bag.image.alt }],
-    },
-  };
+  return pageMetadata({
+    path: `/bags/${bag.slug}`,
+    ...bag.seo,
+    share: { file: `${bag.slug}.jpg`, alt: bag.image.alt },
+  });
 }
 
 /** Product Page (ADR-0003): tells the Product's story and links to its Etsy listing. No prices. */
@@ -53,6 +45,7 @@ export default async function BagPage({ params }: BagPageProps) {
 
   return (
     <div className="nv">
+      <StructuredData data={bagData(bag)} />
       <SiteNav shopEnabled={shopEnabled} />
       <main>
         <section className="nv-bag" aria-labelledby="bag-title">

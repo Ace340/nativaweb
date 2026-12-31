@@ -3,13 +3,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { CrochetVideo } from "@/components/site/crochet-video";
 import { SiteFooter } from "@/components/site/site-footer";
+import { StructuredData } from "@/components/site/structured-data";
 import { SiteNav } from "@/components/site/site-nav";
 import { bags } from "@/lib/bags";
 import { config } from "@/lib/config";
 import { isShopEnabled } from "@/lib/flags";
-import { SITE_NAME } from "@/lib/site";
+import { artisanData, pageMetadata } from "@/lib/seo";
 
-const title = "Doña Angélica, Master Artisan from Cali, Colombia";
+const title = "Doña Angélica, Master Artisan from Cali";
 const description =
   "Meet Doña Angélica, who makes every Nativa bag by hand, a craft her family practiced before her. And meet her materials: fique, iraca palm, tagua and plant dyes.";
 const portrait = {
@@ -17,19 +18,12 @@ const portrait = {
   alt: "Doña Angélica smiling, with a crochet hook and natural fiber in her hands",
 };
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/artisan",
   title,
   description,
-  alternates: { canonical: "/artisan" },
-  openGraph: {
-    type: "website",
-    siteName: SITE_NAME,
-    url: "/artisan",
-    title,
-    description,
-    images: [{ url: portrait.src, alt: portrait.alt }],
-  },
-};
+  share: { file: "artisan.jpg", alt: portrait.alt },
+});
 
 const HANDS = [
   {
@@ -75,6 +69,7 @@ export default function ArtisanPage() {
 
   return (
     <div className="nv">
+      <StructuredData data={artisanData()} />
       <SiteNav shopEnabled={shopEnabled} />
       <main>
         <section className="nv-maker" aria-labelledby="maker-title">

@@ -51,4 +51,6 @@ Canada first, then the US, in English. Product Pages for each bag plus one artis
 - [ ] Reviews on the Landing Page (waiting on where each buyer got their bag)
 - [x] Product Pages for Ambar and Frida (Ambar's size and the dispatch and returns terms come from Etsy; Frida's size and larger photos still to come)
 - [x] Artisan and materials page; Ambar described as crocheted, Frida as woven, the range as handmade
-- [ ] SEO and measuring
+- [x] SEO: sitemap, robots, structured data (no price, ADR-0003), sharing images, lighter photos
+- [ ] Measuring: Vercel Web Analytics, and Search Console after launch
+- [ ] Delete unused files in `public/` (waiting on the owner): gallery4.png, gallery5.svg, hero.svg and five Next.js template icons
