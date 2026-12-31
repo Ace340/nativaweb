@@ -22,3 +22,5 @@ dist/
 install.sh
 # Original photos (web versions live in public/)
 photos-original/
+# Social videos and the script that makes them
+social-videos/

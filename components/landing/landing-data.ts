@@ -2,7 +2,7 @@ const NAV_LINKS = [
   { label: "Shop", href: "/shop" },
   { label: "Gallery", href: "#gallery" },
   { label: "Products", href: "#products" },
-  { label: "Benefits", href: "#benefits" },
+  { label: "How it’s made", href: "#how-its-made" },
   { label: "FAQ", href: "#faq" },
   { label: "Artisan", href: "#artisan" },
 ] as const;
@@ -20,24 +20,6 @@ export function getNavLinks(shopEnabled: boolean): readonly NavLink[] {
   }
   return NAV_LINKS.filter((link) => link.href !== "/shop");
 }
-
-export const benefits = [
-  {
-    title: "Fique Fiber",
-    description:
-      "Natural plant fiber extracted from the leaves of the Furcraea plant, traditionally cultivated in Colombia and other Andean regions.",
-  },
-  {
-    title: "Artisanal Craftmanship",
-    description:
-      "Fique production also has an important social and economic role, as tens of thousands of rural families depend on its cultivation and processing",
-  },
-  {
-    title: "Tagua Nut",
-    description:
-      "Tagua is a hard, white, organic material that comes from the seeds of certain palm trees. It's valued for its durability, eco friendly, and natural beauty.",
-  },
-];
 
 export const testimonials = [
   {

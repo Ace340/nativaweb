@@ -298,6 +298,45 @@ html {
   .nv-tag-cloth, .nv-tag-string, .nv-stack .nv-print-shape { transition: none; }
 }
 
+/* How it's made: one thread draws every step */
+.nv-making { background: var(--nv-ink); color: var(--nv-paper); }
+.nv-making-stage { position: relative; overflow: hidden; padding: 5rem 0 4rem; }
+.nv-making header { position: relative; z-index: 1; padding-inline: var(--nv-gutter); }
+.nv-making header p { margin-top: 1rem; color: var(--nv-lime); font-size: 1.1875rem; line-height: 1.5; }
+.nv-making svg { display: block; overflow: visible; fill: none; stroke-width: 3.5; stroke-linejoin: round; }
+.nv-making [data-ink] { stroke: var(--ink); }
+.nv-making [data-fine] { stroke-width: 1.75; opacity: 0.7; }
+.nv-making [data-dot] { fill: var(--ink); stroke: var(--nv-ink); stroke-width: 2; }
+.nv-making [data-ink="natural"] { --ink: #e6d6b0; }
+.nv-making [data-ink="mustard"] { --ink: #e3ab34; }
+.nv-making [data-ink="fuchsia"] { --ink: #f05fb0; }
+.nv-making .nv-making-lead { display: none; }
+.nv-making-strip { display: grid; gap: 3.5rem 0; margin-top: 2.5rem; }
+.nv-making-strip svg { width: 100%; height: auto; }
+.nv-making-text { padding: 1.5rem var(--nv-gutter) 0; }
+.nv-making-text h3 { display: flex; gap: 0.75rem; font-size: 1.625rem; line-height: 1.15; letter-spacing: -0.02em; }
+.nv-making-text h3 span { color: var(--nv-lime); }
+.nv-making-text p { margin-top: 0.75rem; max-width: 34ch; color: #d9dccb; font-size: 1.0625rem; line-height: 1.55; }
+@media (min-width: 56rem) {
+  .nv-making-strip { grid-template-columns: repeat(3, 1fr); }
+  .nv-making-text { padding-inline: 2.5rem; }
+}
+.nv-making[data-pinned] { scroll-margin-top: calc((var(--nv-nav-h) + 1rem) * -1); }
+.nv-making[data-pinned] .nv-making-stage { height: 100svh; padding: calc(var(--nv-nav-h) + 3.5svh) 0 0; }
+.nv-making[data-pinned] .nv-h2 { font-size: min(3.5rem, 6.5svh); }
+.nv-making[data-pinned] header p { margin-top: 0.5rem; }
+.nv-making[data-pinned] .nv-making-strip { display: flex; width: max-content; margin-top: 1svh; padding: 0 36vw 0 62vw; }
+.nv-making[data-pinned] .nv-making-strip li { flex: none; width: calc(66svh + (100svh - 36rem) * 0.2); }
+.nv-making[data-pinned] .nv-making-text { padding: 2.5svh 3.5rem 0 1rem; }
+.nv-making[data-pinned] .nv-making-lead {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: #e6d6b0;
+}
+
 /* Logo reveal. An inline script marks the first visit before paint; without it
    (or without scripting) everything below is simply visible. */
 .nv-outline { opacity: 0; fill: none; stroke: currentColor; stroke-width: 12; }

@@ -7,7 +7,7 @@ import { ETSY_SHOP_URL } from "@/lib/site";
 
 const LINKS = [
   { label: "The bags", href: "/#products" },
-  { label: "How they’re made", href: "/#benefits" },
+  { label: "How they’re made", href: "/#how-its-made" },
   { label: "The artisan", href: "/#artisan" },
   { label: "Questions", href: "/#faq" },
 ] as const;

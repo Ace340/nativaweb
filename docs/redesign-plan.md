@@ -38,6 +38,7 @@ Canada first, then the US, in English. Product Pages for each bag plus one artis
 ## Order of work
 - [x] First screen, logo reveal, menu, favicon
 - [x] The two bags: thread, swing tags, prints that trade places
+- [x] How it's made (steps still to be confirmed with Doña Angélica before launch)
 - [ ] Rest of the Landing Page
 - [ ] Product Pages, artisan and materials page
 - [ ] SEO and measuring
