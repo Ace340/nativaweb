@@ -497,6 +497,24 @@ html {
   .nv-care[data-scene="true"] { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; gap: 6rem; }
 }
 
+/* A bag's photo gallery */
+.nv-gallery { max-width: 90rem; margin-inline: auto; padding: 4rem var(--nv-gutter) 5rem; }
+.nv-gallery ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 2.5rem; }
+.nv-gallery .nv-print { height: 100%; padding: 0.5rem 0.5rem 0; }
+.nv-gallery .nv-print-img { aspect-ratio: 1; }
+.nv-gallery .nv-print-img img { object-position: 50% 50%; }
+.nv-gallery figcaption { padding-block: 0.65rem 0.75rem; }
+@media (min-width: 56rem) {
+  .nv-gallery { padding-block: 5rem 7rem; }
+  .nv-gallery ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 2rem; margin-top: 3.5rem; }
+  .nv-gallery .nv-print { padding: 0.75rem 0.75rem 0; }
+  .nv-gallery .nv-print-img { aspect-ratio: 4 / 3; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .nv-gallery .nv-print { transition: transform 500ms var(--nv-ease); }
+  .nv-gallery .nv-print:hover { z-index: 1; transform: scale(1.045); }
+}
+
 /* The artisan's page */
 .nv-maker { display: grid; gap: 3rem; max-width: 90rem; margin-inline: auto; padding: calc(var(--nv-nav-h) + 3.5rem) var(--nv-gutter) 5rem; }
 .nv-maker h1 { font-size: clamp(3.25rem, 14vw, 6.5rem); font-weight: 300; line-height: 1; letter-spacing: -0.045em; }

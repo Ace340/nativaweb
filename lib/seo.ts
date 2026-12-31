@@ -107,7 +107,7 @@ export const bagData = (bag: Bag) =>
       name: `${bag.name}, ${bag.kind}`,
       description: bag.seo.description,
       url: absolute(`/bags/${bag.slug}`),
-      image: [absolute(bag.image.src)],
+      image: [bag.image, ...bag.gallery].map(({ src }) => absolute(src)),
       color: bag.color,
       material: bag.materials.map(({ name }) => name).join(", "),
       category: "Handbags",

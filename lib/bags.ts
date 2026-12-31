@@ -13,6 +13,8 @@ export type Bag = {
   /** Measurements as published on the Etsy listing. */
   size?: readonly { label: string; value: string }[];
   image: { src: string; alt: string };
+  /** Real close-ups, at the bottom of its Product Page. */
+  gallery: readonly { src: string; caption: string; alt: string }[];
   /** A digitally made mood picture; always shown with a label saying so. */
   scene?: { src: string; alt: string };
   seo: { title: string; description: string };
@@ -77,6 +79,14 @@ export const bags: readonly Bag[] = [
       src: "/ambar-front.jpg",
       alt: "Ambar, a mustard fique handbag in a textured crochet stitch, a handle of large amber-colored beads and a tassel",
     },
+    gallery: [
+      { src: "/ambar-standing.jpg", caption: "Front", alt: "Ambar standing on a wooden table, its bead handle resting across the front" },
+      { src: "/ambar-badge.jpg", caption: "Crochet stitch and accent", alt: "Close view of the shell-like crochet stitch around the round gold ntv accent" },
+      { src: "/ambar-beads.jpg", caption: "Tagua beads", alt: "Close view of the large polished amber-colored beads on the handle" },
+      { src: "/ambar-clasps.jpg", caption: "Handle clasps", alt: "The top edge of Ambar with metal clasps holding the bead handle" },
+      { src: "/ambar-tassel.jpg", caption: "Tassel", alt: "The base of Ambar with its long mustard tassel lying on the table" },
+      { src: "/ambar-things.jpg", caption: "Beside everyday things", alt: "Ambar on a table behind a lip balm, a small wallet, a hand cream and a glasses case" },
+    ],
     etsyUrl: "https://www.etsy.com/ca/listing/4619081135/mustard-handwoven-fique-handbag-artisan",
   },
   {
@@ -110,6 +120,14 @@ export const bags: readonly Bag[] = [
       src: "/MainC.jpg",
       alt: "Frida, a fuchsia bucket bag woven from iraca palm, with a white cotton lining and a strap of large polished beads",
     },
+    gallery: [
+      { src: "/frida-front.jpg", caption: "Front", alt: "Frida on a wooden table, with its cotton lining drawn closed and beads hanging at each side" },
+      { src: "/frida-badge.jpg", caption: "Woven palm and accent", alt: "Close view of the woven iraca palm around the round gold ntv accent" },
+      { src: "/frida-beads.jpg", caption: "Tagua beads", alt: "Close view of an ivory bead with dark veins above a dark blue bead" },
+      { src: "/frida-side.jpg", caption: "Side", alt: "The side of Frida, with a leather tab, a gold clasp and the lining cords" },
+      { src: "/frida-back.jpg", caption: "Lifted by the strap", alt: "Frida hanging in the air, seen from the back" },
+      { src: "/frida-things.jpg", caption: "Beside everyday things", alt: "Frida on a table behind a glasses case, a notebook, a long wallet and a comb" },
+    ],
     etsyUrl: "https://www.etsy.com/ca/listing/4619057397/handwoven-iraca-palm-bag-fuchsia-summer",
   },
 ];

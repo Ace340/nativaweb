@@ -133,6 +133,22 @@ export default async function BagPage({ params }: BagPageProps) {
           ) : null}
         </section>
 
+        <section className="nv-gallery" aria-labelledby="gallery-title">
+          <h2 id="gallery-title" className="nv-h2">{bag.name} up close</h2>
+          <ul>
+            {bag.gallery.map((photo) => (
+              <li key={photo.src}>
+                <figure className="nv-print">
+                  <div className="nv-print-img">
+                    <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 56rem) 40vw, 80vw" />
+                  </div>
+                  <figcaption><span>{photo.caption}</span></figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <HangingTag bag={{ id: other.id, slug: other.slug, name: other.name, kind: other.kind }} />
       </main>
       <SiteFooter shopEnabled={shopEnabled} instagramUrl={instagramUrl} />
