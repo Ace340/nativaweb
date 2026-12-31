@@ -1,21 +1,21 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { Onest } from "next/font/google";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
+import "./nativa.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+// Onest is the brand manual's typeface.
+const onest = Onest({
+  variable: "--font-onest",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "Naitive Handcrafted",
+  metadataBase: new URL(SITE_URL),
+  title: { default: `${SITE_NAME} | Handmade in Colombia`, template: `%s | ${SITE_NAME}` },
   description:
-    "Dual-product ecommerce-style landing page built with Next.js 15, Tailwind CSS, Framer Motion, and shadcn/ui components."
+    "Handbags made by hand in Colombia from natural fique and iraca palm, colored with plant dyes and finished with tagua beads. Ships from Canada.",
 };
 
 export default function RootLayout({
@@ -26,9 +26,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased bg-[var(--page-bg)]`}
+      suppressHydrationWarning
+      className={`${onest.variable} h-full antialiased bg-[var(--page-bg)]`}
     >
-      <body className="min-h-full text-[var(--text-primary)]">{children}</body>
+      <body className="min-h-full text-[var(--text-primary)]">
+        {children}
+        {/* Visitor counts. Served by Vercel itself, so only on a Vercel build. */}
+        {process.env.VERCEL ? <Analytics /> : null}
+      </body>
     </html>
   );
 }

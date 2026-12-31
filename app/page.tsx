@@ -1,38 +1,53 @@
-import { LandingNavbar } from "@/components/landing/navbar";
-import { HeroSection } from "@/components/landing/sections/hero-section";
-import { ProductsSection } from "@/components/landing/sections/products-section";
-import { BentoGallerySection } from "@/components/landing/sections/bento-gallery-section";
-import { BenefitsSection } from "@/components/landing/sections/benefits-section";
-import { TestimonialsSection } from "@/components/landing/sections/testimonials-section";
-import { SocialMediaSection } from "@/components/landing/sections/social-media-section";
-import { FAQSection } from "@/components/landing/sections/faq-section";
-import { ArtisanSection } from "@/components/landing/sections/artisan-section";
-import { FooterSection } from "@/components/landing/sections/footer-section";
-import { CTASection } from "@/components/landing/sections/cta-section";
+import type { Metadata } from "next";
+import { SiteNav } from "@/components/site/site-nav";
+import { HomeHero } from "@/components/site/home-hero";
+import { BagsSection } from "@/components/site/bags-section";
+import { MakingSection } from "@/components/site/making-section";
+import { ArtisanSection } from "@/components/site/artisan-section";
+import { WornSection } from "@/components/site/worn-section";
+import { questions, QuestionsSection } from "@/components/site/questions-section";
+import { ClosingSection } from "@/components/site/closing-section";
+import { SectionLanding } from "@/components/site/section-landing";
+import { SiteFooter } from "@/components/site/site-footer";
+import { StructuredData } from "@/components/site/structured-data";
+import { config } from "@/lib/config";
 import { isShopEnabled } from "@/lib/flags";
+import { homeData, pageMetadata } from "@/lib/seo";
+
+const title = "Nativa Handbags | Handmade in Colombia";
+
+export const metadata: Metadata = {
+  ...pageMetadata({
+    path: "/",
+    title,
+    description:
+      "Handbags made by hand in Colombia from natural fique and iraca palm, colored with plant dyes and finished with tagua beads. Ships from Canada.",
+    share: { file: "home.jpg", alt: "Nativa: handbags made by hand in Colombia, with Frida and Ambar" },
+  }),
+  title: { absolute: title },
+};
 
 export default function Home() {
   // Direct Channel gate (ADR-0002): read once here, server-side, and pass
   // the plain boolean down — no component reads env on the client.
   const shopEnabled = isShopEnabled();
+  const { instagramUrl } = config.socialMedia;
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[var(--page-bg)] text-[var(--text-primary)]">
-      <LandingNavbar shopEnabled={shopEnabled} />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(216,187,124,0.28),transparent_45%)]" />
-      <main className="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-24 px-6 py-10 pb-20 lg:px-8">
-        <HeroSection />
-        <ProductsSection shopEnabled={shopEnabled} />
-        <BentoGallerySection />
-        <BenefitsSection />
-        <TestimonialsSection />
-        <SocialMediaSection />
-        <FAQSection />
+    <div className="nv">
+      <StructuredData data={homeData(questions)} />
+      <SiteNav shopEnabled={shopEnabled} logoDocks />
+      <main>
+        <HomeHero />
+        <BagsSection shopEnabled={shopEnabled} />
+        <MakingSection />
         <ArtisanSection />
+        <WornSection />
+        <QuestionsSection />
+        <ClosingSection shopEnabled={shopEnabled} instagramUrl={instagramUrl} />
       </main>
-
-      <CTASection />
-      <FooterSection shopEnabled={shopEnabled} />
+      <SectionLanding />
+      <SiteFooter shopEnabled={shopEnabled} instagramUrl={instagramUrl} />
     </div>
   );
 }
