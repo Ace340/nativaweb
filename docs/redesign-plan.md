@@ -25,6 +25,11 @@ First screen, the bags, how it's made, Doña Angélica, bags being worn, reviews
 - Reviews stay out until the owner confirms where each buyer got their bag. The Etsy shop had no sales or reviews on 30 December 2026, so none may be labelled an Etsy review. No job titles or scores.
 - Owner confirmed: made without machines, plant dyes, tagua beads, gold plating.
 
+### Reviews on hold
+- Silvia D.: "Great handbag, spacious, stylish and well-made. It fits all my personal belongs and it's easy to carry. I will definitely recommend it."
+- Veronica R.: "I've been looking for a handbag like this for years. The quality is exceptional and the design is unique."
+- Jenny A.: "The details are impeccable. It's clear that a lot of thought and care went into the design."
+
 ## Making steps
 Both bags are fique (owner confirmed Frida on 30 December 2026; her Etsy listing still said iraca palm then).
 
@@ -40,6 +45,7 @@ Canada first, then the US, in English. Product Pages for each bag plus one artis
 - [x] The two bags: thread, swing tags, prints that trade places
 - [x] How it's made (steps still to be confirmed with Doña Angélica before launch)
 - [x] Doña Angélica (her own words to be added when they arrive)
-- [ ] Rest of the Landing Page
+- [x] Bags being worn, questions, closing and footer; Framer Motion removed
+- [ ] Reviews on the Landing Page (waiting on where each buyer got their bag)
 - [ ] Product Pages, artisan and materials page
 - [ ] SEO and measuring

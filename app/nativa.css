@@ -364,6 +364,97 @@ html {
   .nv-artisan .nv-print { width: min(88%, 34rem); }
 }
 
+/* Bags being worn */
+.nv-worn { background: var(--nv-paper-deep); }
+.nv-worn-in { display: grid; gap: 2rem; max-width: 90rem; margin-inline: auto; padding: 5rem var(--nv-gutter); }
+.nv-worn header { margin-bottom: 1rem; }
+.nv-worn header p { margin-top: 1.25rem; max-width: 30ch; color: var(--nv-ink-soft); font-size: 1.1875rem; line-height: 1.5; }
+.nv-worn .nv-print-img { aspect-ratio: 4 / 5; }
+.nv-worn .nv-print-img img { object-position: 50% 30%; }
+.nv-worn-note { color: var(--nv-wood); font-size: 0.875rem; }
+@media (min-width: 56rem) {
+  .nv-worn-in {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 3rem clamp(1.5rem, 2.5vw, 2.5rem);
+    align-items: start;
+    padding-block: 8rem 7rem;
+  }
+  .nv-worn header { grid-area: 1 / 7 / 2 / 13; margin: 2rem 0 0; }
+  .nv-worn figure:nth-of-type(1) { grid-area: 1 / 1 / 3 / 7; }
+  .nv-worn figure:nth-of-type(2) { grid-area: 2 / 7 / 4 / 10; }
+  .nv-worn figure:nth-of-type(3) { grid-area: 2 / 10 / 4 / 13; margin-top: 5rem; }
+  .nv-worn-note { grid-area: 3 / 1 / 4 / 7; align-self: end; }
+}
+
+/* Questions */
+.nv-questions { display: grid; gap: 2rem; max-width: 90rem; margin-inline: auto; padding: 5rem var(--nv-gutter); }
+.nv-questions details { border-top: 1px solid var(--nv-rule); }
+.nv-questions details:last-child { border-bottom: 1px solid var(--nv-rule); }
+.nv-questions summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 4.25rem;
+  padding: 1rem 0;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  cursor: pointer;
+  list-style: none;
+}
+.nv-questions summary::-webkit-details-marker { display: none; }
+.nv-questions summary::after {
+  content: "";
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin: -0.35rem 0.3rem 0 0;
+  border: solid var(--nv-wood);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition: transform 220ms var(--nv-ease);
+}
+.nv-questions details[open] summary::after { transform: translateY(0.3rem) rotate(225deg); }
+.nv-questions summary:hover { color: var(--nv-wood); }
+.nv-questions details p { max-width: 58ch; padding-bottom: 1.75rem; color: var(--nv-ink-soft); font-size: 1.0625rem; line-height: 1.6; }
+@media (min-width: 56rem) {
+  .nv-questions { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 4rem; padding-block: 8rem; }
+}
+
+/* Closing and footer */
+.nv-closing, .nv-footer { background: var(--nv-ink); color: var(--nv-paper); }
+.nv-closing :focus-visible, .nv-footer :focus-visible { outline-color: var(--nv-lime); }
+.nv-closing { overflow: hidden; }
+.nv-closing-in { display: grid; gap: 3.5rem; max-width: 90rem; margin-inline: auto; padding: 6rem var(--nv-gutter) 5rem; }
+.nv-closing p { margin-top: 1.25rem; color: #d9dccb; font-size: 1.1875rem; line-height: 1.5; }
+.nv-closing svg { order: -1; display: block; width: min(62%, 15rem); margin-inline: auto; overflow: visible; fill: var(--nv-paper); }
+.nv-closing [data-outline] { fill: none; stroke: #e6d6b0; stroke-width: 11; }
+.nv-btn-lime { background: var(--nv-lime); border-color: var(--nv-lime); color: var(--nv-ink); }
+.nv-btn-lime:hover { background: var(--nv-paper); border-color: var(--nv-paper); color: var(--nv-ink); }
+.nv-btn-lime:active { background: var(--nv-gold); border-color: var(--nv-gold); color: var(--nv-ink); }
+.nv-closing .nv-link:hover { text-decoration-color: var(--nv-lime); }
+.nv-footer-in {
+  display: grid;
+  gap: 2.5rem;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding: 2.5rem var(--nv-gutter) 3rem;
+}
+.nv-footer-in::before { content: ""; height: 1px; background: rgb(244 239 229 / 0.2); }
+.nv-footer-logo { display: block; width: 7.5rem; }
+.nv-footer p { margin-top: 1rem; color: #c3c8b2; font-size: 0.9375rem; }
+.nv-footer ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.75rem; }
+.nv-footer li a { display: inline-flex; min-height: 2.75rem; align-items: center; transition: color 120ms var(--nv-ease); }
+.nv-footer li a:hover { color: var(--nv-lime); }
+@media (min-width: 56rem) {
+  .nv-closing-in { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: center; padding-block: 9rem 8rem; }
+  .nv-closing .nv-h2 { max-width: 10em; font-size: clamp(3rem, 5vw, 4.5rem); }
+  .nv-closing svg { order: 0; width: min(100%, 23rem); }
+  .nv-footer-in { grid-template-columns: auto auto; justify-content: space-between; align-items: end; }
+  .nv-footer-in::before { grid-column: 1 / -1; }
+  .nv-footer ul { display: flex; flex-wrap: wrap; justify-content: flex-end; }
+}
+
 /* Logo reveal. An inline script marks the first visit before paint; without it
    (or without scripting) everything below is simply visible. */
 .nv-outline { opacity: 0; fill: none; stroke: currentColor; stroke-width: 12; }

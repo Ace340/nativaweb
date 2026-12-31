@@ -3,14 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Wordmark } from "@/components/brand/wordmark";
-import { ETSY_SHOP_URL } from "@/lib/site";
-
-const LINKS = [
-  { label: "The bags", href: "/#products" },
-  { label: "How they’re made", href: "/#how-its-made" },
-  { label: "The artisan", href: "/#artisan" },
-  { label: "Questions", href: "/#faq" },
-] as const;
+import { ETSY_SHOP_URL, SECTION_LINKS } from "@/lib/site";
 
 type SiteNavProps = {
   /** Direct Channel gate (ADR-0002): read server-side, passed down. */
@@ -31,7 +24,7 @@ export function SiteNav({ shopEnabled, logoDocks = false }: SiteNavProps) {
           </Link>
 
           <ul className="nv-nav-links">
-            {LINKS.map((link) => (
+            {SECTION_LINKS.map((link) => (
               <li key={link.href}>
                 <Link href={link.href}>{link.label}</Link>
               </li>
@@ -64,7 +57,7 @@ export function SiteNav({ shopEnabled, logoDocks = false }: SiteNavProps) {
         </div>
 
         <ul id="site-menu" className="nv-menu" hidden={!open}>
-          {LINKS.map((link) => (
+          {SECTION_LINKS.map((link) => (
             <li key={link.href}>
               <Link href={link.href} onClick={() => setOpen(false)}>{link.label}</Link>
             </li>
