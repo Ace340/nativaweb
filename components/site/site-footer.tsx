@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Wordmark } from "@/components/brand/wordmark";
+import { bags } from "@/lib/bags";
 import { ETSY_SHOP_URL, SECTION_LINKS } from "@/lib/site";
 
 type SiteFooterProps = {
@@ -20,6 +21,9 @@ export function SiteFooter({ shopEnabled, instagramUrl }: SiteFooterProps) {
           <ul>
             {SECTION_LINKS.map((link) => (
               <li key={link.href}><Link href={link.href}>{link.label}</Link></li>
+            ))}
+            {bags.map((bag) => (
+              <li key={bag.slug}><Link href={`/bags/${bag.slug}`}>{bag.name}</Link></li>
             ))}
             {shopEnabled ? <li><Link href="/shop">Shop</Link></li> : null}
             <li>

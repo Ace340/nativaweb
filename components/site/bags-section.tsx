@@ -190,6 +190,7 @@ export function BagsSection({ shopEnabled }: BagsSectionProps) {
               >
                 See {bag.name} on Etsy
               </a>
+              <Link href={`/bags/${bag.slug}`} className="nv-link">More about {bag.name}</Link>
               {shopEnabled ? <Link href={`/shop/${bag.id}`} className="nv-link">Details</Link> : null}
             </div>
           </div>

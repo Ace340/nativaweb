@@ -1,19 +1,36 @@
 /** The Catalog as the site tells it. Prices live on Etsy (ADR-0002, ADR-0003). */
 export type Bag = {
+  /** Also the Product's handle in the Direct Channel. */
   id: string;
+  /** Address of its Product Page: /bags/[slug]. */
+  slug: string;
   name: string;
   color: string;
+  kind: string;
   description: string;
   facts: readonly { label: string; value: string }[];
+  materials: readonly { name: string; text: string }[];
   image: { src: string; alt: string };
+  /** A digitally made mood picture; always shown with a label saying so. */
+  scene?: { src: string; alt: string };
+  seo: { title: string; description: string };
   etsyUrl: string;
 };
+
+const FIQUE = {
+  name: "Fique",
+  text: "A natural plant fiber drawn from the long leaves of the Furcraea plant, traditionally grown in Colombia and across the Andes.",
+};
+const TAGUA = { name: "Tagua beads", text: "Tagua is a hard, naturally white seed that comes from certain palm trees." };
+const GOLD = { name: "Gold plating", text: "The round ntv accent on the front is plated in 24K gold." };
 
 export const bags: readonly Bag[] = [
   {
     id: "ambar-bag",
+    slug: "ambar",
     name: "Ambar",
     color: "Mustard",
+    kind: "Mustard fique handbag",
     description:
       "A small handbag with a raised, shell-like weave. It hangs from a short handle of large polished beads and ends in a long tassel.",
     facts: [
@@ -22,6 +39,16 @@ export const bags: readonly Bag[] = [
       { label: "Handle", value: "Tagua beads" },
       { label: "Finish", value: "Gold-plated accent and tassel" },
     ],
+    materials: [FIQUE, { name: "Plant dyes", text: "Ambar’s mustard color comes from plants." }, TAGUA, GOLD],
+    seo: {
+      title: "Ambar, Handmade Mustard Fique Handbag",
+      description:
+        "Ambar is a small mustard handbag made by hand in Colombia from natural fique fiber, with plant dyes, a tagua bead handle and a long tassel. Ships from Canada.",
+    },
+    scene: {
+      src: "/gallery3.jpg",
+      alt: "A woman in a white linen shirt and blue trousers holding Ambar by its beaded handle",
+    },
     image: {
       src: "/ambar-front.jpg",
       alt: "Ambar, a mustard fique handbag with a textured weave, a handle of large amber-colored beads and a tassel",
@@ -30,8 +57,10 @@ export const bags: readonly Bag[] = [
   },
   {
     id: "frida-bag",
+    slug: "frida",
     name: "Frida",
     color: "Fuchsia",
+    kind: "Fuchsia fique bucket bag",
     description:
       "A roomy, lightweight bucket bag. A soft cotton lining draws closed at the top, and a strap of large beads drapes across the front.",
     facts: [
@@ -40,6 +69,18 @@ export const bags: readonly Bag[] = [
       { label: "Strap", value: "Tagua beads" },
       { label: "Finish", value: "Gold-plated accent and cotton lining" },
     ],
+    materials: [
+      FIQUE,
+      { name: "Plant dyes", text: "Frida’s fuchsia color comes from plants." },
+      { name: "Cotton", text: "A soft white cotton lining that draws closed at the top." },
+      TAGUA,
+      GOLD,
+    ],
+    seo: {
+      title: "Frida, Handmade Fuchsia Fique Bucket Bag",
+      description:
+        "Frida is a roomy fuchsia bucket bag made by hand in Colombia from natural fique fiber, with plant dyes, a cotton lining and a tagua bead strap. Ships from Canada.",
+    },
     image: {
       src: "/MainC.jpg",
       alt: "Frida, a fuchsia fique bucket bag with a white cotton lining and a strap of large polished beads",

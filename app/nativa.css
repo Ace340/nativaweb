@@ -256,7 +256,7 @@ html {
 .nv-tag[aria-selected="true"] .nv-tag-cloth { transform: translateY(1.5rem); }
 .nv-tag[aria-selected="true"] .nv-tag-string { transform: scaleY(1.86); }
 
-.nv-stack { display: grid; width: min(88%, 26rem); margin: 1.5rem auto 0; }
+.nv-stack { position: relative; display: grid; width: min(88%, 26rem); margin: 1.5rem auto 0; }
 .nv-stack .nv-print { grid-area: 1 / 1; z-index: 1; transform: translate(7%, 2%) rotate(4.5deg); }
 .nv-stack .nv-print[data-front="true"] { z-index: 2; transform: none; }
 .nv-stack .nv-print-img { aspect-ratio: 4 / 5; }
@@ -453,6 +453,45 @@ html {
   .nv-footer-in { grid-template-columns: auto auto; justify-content: space-between; align-items: end; }
   .nv-footer-in::before { grid-column: 1 / -1; }
   .nv-footer ul { display: flex; flex-wrap: wrap; justify-content: flex-end; }
+}
+
+/* A bag's own page */
+.nv-bag { display: grid; gap: 3rem; max-width: 90rem; margin-inline: auto; padding: calc(var(--nv-nav-h) + 3.5rem) var(--nv-gutter) 5rem; }
+.nv-bag .nv-stack { margin-top: 0.5rem; }
+.nv-bag h1 { margin-top: 1.5rem; font-size: clamp(3.25rem, 15vw, 6.5rem); font-weight: 300; line-height: 1; letter-spacing: -0.045em; }
+.nv-bag .nv-bag-kind { margin-top: 0.75rem; color: var(--nv-wood); font-size: 1.1875rem; }
+.nv-bag-kind + p { margin-top: 1.75rem; max-width: 42ch; color: var(--nv-ink-soft); font-size: 1.1875rem; line-height: 1.6; }
+.nv-bag-note { margin-top: 1.25rem; color: var(--nv-ink-soft); font-size: 0.9375rem; }
+.nv-materials { background: var(--nv-ink); color: var(--nv-paper); }
+.nv-materials-in { display: grid; gap: 2.5rem; max-width: 90rem; margin-inline: auto; padding: 5rem var(--nv-gutter); justify-items: start; }
+.nv-materials dl { width: 100%; border-bottom: 1px solid rgb(244 239 229 / 0.2); }
+.nv-materials dl > div { display: grid; gap: 0.35rem; padding: 1.35rem 0; border-top: 1px solid rgb(244 239 229 / 0.2); }
+.nv-materials dt { font-size: 1.375rem; letter-spacing: -0.015em; }
+.nv-materials dd { max-width: 56ch; color: #d9dccb; font-size: 1.0625rem; line-height: 1.55; }
+.nv-materials .nv-link:hover { text-decoration-color: var(--nv-lime); }
+.nv-materials :focus-visible { outline-color: var(--nv-lime); }
+.nv-care { display: grid; gap: 3rem; max-width: 90rem; margin-inline: auto; padding: 5rem var(--nv-gutter); }
+.nv-care p { margin-top: 1.5rem; max-width: 52ch; color: var(--nv-ink-soft); font-size: 1.125rem; line-height: 1.6; }
+.nv-care .nv-h2 + p { margin-top: 2rem; }
+.nv-care .nv-print { width: min(100%, 28rem); }
+.nv-care .nv-print-img { aspect-ratio: 4 / 5; }
+.nv-other { display: flex; flex-direction: column; align-items: center; padding: 1rem 0 6rem; }
+.nv-other svg { display: block; width: 100%; height: 3.75rem; overflow: visible; fill: none; stroke: #a67c3d; stroke-width: 2.5; }
+.nv-other .nv-tag { width: 9.5rem; margin-top: -0.85rem; }
+.nv-other .nv-tag-cloth { height: 11rem; }
+@media (min-width: 56rem) {
+  .nv-bag { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; column-gap: clamp(3rem, 7vw, 7rem); min-height: 100svh; padding-bottom: 6rem; }
+  .nv-bag .nv-stack { grid-area: auto; align-self: center; width: min(86%, 31rem, 66svh); margin-block: 2rem 0; }
+  .nv-materials-in { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 2.5rem 4rem; padding-block: 8rem; }
+  .nv-materials dl { grid-row: 1 / 3; grid-column: 2; }
+  .nv-materials dl > div { grid-template-columns: 11rem 1fr; gap: 1.5rem; }
+  .nv-materials .nv-link { align-self: start; }
+  .nv-care { padding-block: 8rem 6rem; }
+  .nv-care[data-scene="false"] > div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: 4rem; }
+  .nv-care[data-scene="false"] .nv-h2 { grid-row: 1 / 4; }
+  .nv-care[data-scene="false"] .nv-h2 + p { margin-top: 0.5rem; }
+  .nv-care[data-scene="false"] p { grid-column: 2; }
+  .nv-care[data-scene="true"] { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; gap: 6rem; }
 }
 
 /* Logo reveal. An inline script marks the first visit before paint; without it

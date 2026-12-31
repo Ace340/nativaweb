@@ -6,6 +6,7 @@ import { ArtisanSection } from "@/components/site/artisan-section";
 import { WornSection } from "@/components/site/worn-section";
 import { QuestionsSection } from "@/components/site/questions-section";
 import { ClosingSection } from "@/components/site/closing-section";
+import { SectionLanding } from "@/components/site/section-landing";
 import { SiteFooter } from "@/components/site/site-footer";
 import { config } from "@/lib/config";
 import { isShopEnabled } from "@/lib/flags";
@@ -28,6 +29,7 @@ export default function Home() {
         <QuestionsSection />
         <ClosingSection shopEnabled={shopEnabled} instagramUrl={instagramUrl} />
       </main>
+      <SectionLanding />
       <SiteFooter shopEnabled={shopEnabled} instagramUrl={instagramUrl} />
     </div>
   );

@@ -47,5 +47,6 @@ Canada first, then the US, in English. Product Pages for each bag plus one artis
 - [x] Doña Angélica (her own words to be added when they arrive)
 - [x] Bags being worn, questions, closing and footer; Framer Motion removed
 - [ ] Reviews on the Landing Page (waiting on where each buyer got their bag)
-- [ ] Product Pages, artisan and materials page
+- [x] Product Pages for Ambar and Frida (sizes, shipping times and larger photos still to come)
+- [ ] Artisan and materials page
 - [ ] SEO and measuring
