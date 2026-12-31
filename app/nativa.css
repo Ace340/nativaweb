@@ -337,6 +337,33 @@ html {
   stroke: #e6d6b0;
 }
 
+/* The artisan */
+.nv-artisan {
+  position: relative;
+  display: grid;
+  gap: 3rem;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding: 5rem var(--nv-gutter) 6rem;
+  scroll-margin-top: -1rem;
+}
+.nv-artisan-text { order: 1; }
+.nv-artisan .nv-artisan-role { margin-top: 1rem; color: var(--nv-wood); font-size: 1.1875rem; }
+.nv-artisan-role + p { margin: 1.75rem 0 2.25rem; max-width: 40ch; color: var(--nv-ink-soft); font-size: 1.1875rem; line-height: 1.6; }
+.nv-artisan .nv-print { width: min(100%, 30rem); padding-bottom: 0.75rem; }
+.nv-artisan-photo { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: var(--nv-paper-deep); }
+@media (min-width: 56rem) {
+  .nv-artisan {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+    column-gap: clamp(3rem, 7vw, 7rem);
+    padding-block: 8rem 9rem;
+  }
+  .nv-artisan-text { order: 0; }
+  .nv-artisan .nv-h2 { font-size: clamp(3rem, 5vw, 4.5rem); }
+  .nv-artisan .nv-print { width: min(88%, 34rem); }
+}
+
 /* Logo reveal. An inline script marks the first visit before paint; without it
    (or without scripting) everything below is simply visible. */
 .nv-outline { opacity: 0; fill: none; stroke: currentColor; stroke-width: 12; }

@@ -4,7 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 type Point = { x: number; y: number };
 
 /** Page position from layout alone, so running animations do not skew it. */
-function layoutPoint(el: HTMLElement, fx: number, fy: number): Point {
+export function layoutPoint(el: HTMLElement, fx: number, fy: number): Point {
   let x = el.offsetWidth * fx;
   let y = el.offsetHeight * fy;
   for (let node: HTMLElement | null = el; node; node = node.offsetParent as HTMLElement | null) {

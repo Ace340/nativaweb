@@ -5,7 +5,7 @@ import { BagsSection } from "@/components/site/bags-section";
 import { BentoGallerySection } from "@/components/landing/sections/bento-gallery-section";
 import { SocialMediaSection } from "@/components/landing/sections/social-media-section";
 import { FAQSection } from "@/components/landing/sections/faq-section";
-import { ArtisanSection } from "@/components/landing/sections/artisan-section";
+import { ArtisanSection } from "@/components/site/artisan-section";
 import { FooterSection } from "@/components/landing/sections/footer-section";
 import { CTASection } from "@/components/landing/sections/cta-section";
 import { isShopEnabled } from "@/lib/flags";
@@ -22,6 +22,7 @@ export default function Home() {
       <HomeHero />
       <BagsSection shopEnabled={shopEnabled} />
       <MakingSection />
+      <ArtisanSection />
     </div>
     {/* Sections below still wear the previous design; they are replaced next. */}
     <div className="relative overflow-hidden bg-[var(--page-bg)] text-[var(--text-primary)]">
@@ -30,7 +31,6 @@ export default function Home() {
         <BentoGallerySection />
         <SocialMediaSection />
         <FAQSection />
-        <ArtisanSection />
       </main>
 
       <CTASection />

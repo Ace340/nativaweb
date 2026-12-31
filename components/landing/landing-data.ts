@@ -63,19 +63,6 @@ export const faqs = [
   },
 ];
 
-export const artisan = {
-  title: "Hand-finished modernity",
-  description:
-    "Fique production also has an important social and economic role, as tens of thousands of rural families depend on its cultivation and processing. From extracting the fiber to spinning, dyeing, and weaving, every step is done by hand. There are no machines to speed up or standardize the process. This slow, intentional rhythm creates pieces with character, marked by subtle variations that are the artisan’s signature.",
-  details: [
-    "Fique is a naturally strong leaf fiber, making handbags highly resistant to wear, tension, and everyday use.",
-    "Fique offers an eco-conscious alternative to synthetic fabrics with a much lower environmental impact.",
-    "Its rich organic texture gives each handbag a handcrafted, premium look that highlights heritage and authenticity.",
-  ],
-  image:
-    "/artisan.jpg",
-};
-
 export const heroStats = [
   { label: "Positive reviews", value: "4.9 / 5" },
   { label: "Fulfillment", value: "Ships from Canada" },
