@@ -461,7 +461,10 @@ html {
 .nv-bag h1 { margin-top: 1.5rem; font-size: clamp(3.25rem, 15vw, 6.5rem); font-weight: 300; line-height: 1; letter-spacing: -0.045em; }
 .nv-bag .nv-bag-kind { margin-top: 0.75rem; color: var(--nv-wood); font-size: 1.1875rem; }
 .nv-bag-kind + p { margin-top: 1.75rem; max-width: 42ch; color: var(--nv-ink-soft); font-size: 1.1875rem; line-height: 1.6; }
-.nv-bag-note { margin-top: 1.25rem; color: var(--nv-ink-soft); font-size: 0.9375rem; }
+.nv-size { max-width: 32rem; margin-top: 1.75rem; border-bottom: 1px solid var(--nv-rule); }
+.nv-size > div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding: 0.6rem 0; border-top: 1px solid var(--nv-rule); font-size: 0.9375rem; }
+.nv-size dt { color: var(--nv-wood); }
+.nv-bag-note { max-width: 46ch; line-height: 1.5; margin-top: 1.25rem; color: var(--nv-ink-soft); font-size: 0.9375rem; }
 .nv-materials { background: var(--nv-ink); color: var(--nv-paper); }
 .nv-materials-in { display: grid; gap: 2.5rem; max-width: 90rem; margin-inline: auto; padding: 5rem var(--nv-gutter); justify-items: start; }
 .nv-materials dl { width: 100%; border-bottom: 1px solid rgb(244 239 229 / 0.2); }

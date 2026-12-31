@@ -1,8 +1,10 @@
+import { DISPATCH, RETURNS } from "@/lib/bags";
+
 export const questions = [
   {
     question: "Are the bags really made by hand?",
     answer:
-      "Yes. Doña Angélica crochets each one by hand in Colombia, a craft her family practiced before her, so every bag varies slightly in pattern and texture.",
+      "Yes. Doña Angélica makes each one by hand in Colombia, a craft her family practiced before her, so every bag varies slightly in pattern and texture.",
   },
   {
     question: "Can I use one every day?",
@@ -16,7 +18,11 @@ export const questions = [
   },
   {
     question: "Where can I buy one?",
-    answer: "In our Etsy shop. Etsy takes care of checkout and payment, and your bag ships from Canada.",
+    answer: `In our Etsy shop, which takes care of checkout and payment. ${DISPATCH} Etsy shows the shipping cost for your address.`,
+  },
+  {
+    question: "Can I return my bag?",
+    answer: `Yes. ${RETURNS} You’ll find the details on each Etsy listing.`,
   },
 ] as const;
 

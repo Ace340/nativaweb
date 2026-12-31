@@ -95,8 +95,8 @@ function dyeing(): Drawing {
   };
 }
 
-/** Each color is crocheted in its own stitch: open shells for Ambar, small tight loops for Frida. */
-function crocheting(): Drawing {
+/** Each color makes its own cloth: crocheted shells for Ambar, a weave for Frida. */
+function shaping(): Drawing {
   let shells = "M0 270C40 270 60 262 84 262";
   range(7).forEach((row) => {
     const y = 262 - row * 26;
@@ -108,13 +108,14 @@ function crocheting(): Drawing {
   let rows = "M0 310C120 310 220 316 330 292";
   range(13).forEach((row) => {
     const dir = row % 2 ? -1 : 1;
-    range(10).forEach(() => { rows += `q${8.5 * dir}-13 ${17 * dir} 0`; });
+    rows += `h${170 * dir}`;
     if (row < 12) rows += `c${9 * dir} 0 ${9 * dir}-15 0-15`;
   });
   return {
     strokes: [
       { d: shells, ink: "mustard", at: [0, 1] },
       { d: `${rows}C556 112 520 310 600 310`, ink: "fuchsia", at: [0, 1] },
+      { d: range(9).map((i) => `M${345 + i * 17.5} 304V100`).join(""), ink: "natural", at: [0.15, 0.7], fine: true },
     ],
   };
 }
@@ -148,4 +149,4 @@ function finishing(): Drawing {
   };
 }
 
-export const drawings = { plant: plant(), drying: drying(), spinning: spinning(), dyeing: dyeing(), crocheting: crocheting(), finishing: finishing() };
+export const drawings = { plant: plant(), drying: drying(), spinning: spinning(), dyeing: dyeing(), shaping: shaping(), finishing: finishing() };

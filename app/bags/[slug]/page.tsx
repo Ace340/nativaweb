@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { HangingTag } from "@/components/site/hanging-tag";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteNav } from "@/components/site/site-nav";
-import { bags } from "@/lib/bags";
+import { bags, DISPATCH, RETURNS } from "@/lib/bags";
 import { config } from "@/lib/config";
 import { isShopEnabled } from "@/lib/flags";
 import { SITE_NAME } from "@/lib/site";
@@ -80,6 +80,16 @@ export default async function BagPage({ params }: BagPageProps) {
             <h1 id="bag-title">{bag.name}</h1>
             <p className="nv-bag-kind">{bag.kind}</p>
             <p>{bag.description}</p>
+            {bag.size ? (
+              <dl className="nv-size" aria-label="Size">
+                {bag.size.map(({ label, value }) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : null}
             <div className="nv-actions">
               {/* Etsy Channel link (ADR-0002), tagged so Etsy Stats credits the site. */}
               <a
@@ -91,7 +101,7 @@ export default async function BagPage({ params }: BagPageProps) {
                 See {bag.name} on Etsy
               </a>
             </div>
-            <p className="nv-bag-note">Etsy takes care of checkout and payment. Ships from Canada.</p>
+            <p className="nv-bag-note">{DISPATCH} {RETURNS} Etsy takes care of checkout and shows the shipping cost for your address.</p>
           </div>
         </section>
 
@@ -116,7 +126,7 @@ export default async function BagPage({ params }: BagPageProps) {
             <p>Best for light to moderate use, such as casual outings, beach trips and summer days, rather than heavy loads.</p>
             <p>Spot clean with a soft cloth. To protect the natural fiber, don’t soak it, and keep it away from harsh chemicals and long hours in the sun.</p>
             <p>
-              <Link href="/artisan" className="nv-link">Doña Angélica</Link> crochets every bag by hand, so yours will vary
+              <Link href="/artisan" className="nv-link">Doña Angélica</Link> makes every bag by hand, so yours will vary
               slightly in pattern and texture from the one pictured.
             </p>
           </div>

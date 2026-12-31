@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 export const metadata: Metadata = {
   title: "Shop — Naitive Handcrafted",
   description:
-    "Colombian bags crocheted by hand from natural fique fiber — browse the Naitive catalog.",
+    "Colombian bags made by hand from natural fique and iraca palm — browse the Naitive catalog.",
 };
 
 /**
@@ -62,10 +62,10 @@ export default async function ShopPage() {
             The catalog
           </p>
           <h1 className="text-3xl font-semibold leading-tight text-[var(--text-primary)] md:text-4xl">
-            Bags crocheted by hand in Colombia
+            Bags made by hand in Colombia
           </h1>
           <p className="text-base text-[var(--text-muted)] md:text-lg">
-            Every piece is crocheted by hand from natural fique fiber with plant-based
+            Every piece is made by hand from natural fiber with plant-based
             dyes — each pattern one of a kind, shipped from Canada.
           </p>
         </div>

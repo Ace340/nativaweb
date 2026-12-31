@@ -10,6 +10,8 @@ export type Bag = {
   description: string;
   facts: readonly { label: string; value: string }[];
   materials: readonly { name: string; text: string }[];
+  /** Measurements as published on the Etsy listing. */
+  size?: readonly { label: string; value: string }[];
   image: { src: string; alt: string };
   /** A digitally made mood picture; always shown with a label saying so. */
   scene?: { src: string; alt: string };
@@ -17,6 +19,15 @@ export type Bag = {
   etsyUrl: string;
 };
 
+/** Published in the Etsy shop, which sets them; keep the two in step. */
+export const DISPATCH = "Ships from Canada within 1–2 business days.";
+export const RETURNS = "Returns and exchanges are accepted within 30 days.";
+
+const IRACA = {
+  name: "Iraca palm",
+  text: "A fine, flexible fiber from the young leaves of the iraca palm. In Nariño, in southern Colombia, people have worked with it since before colonial times, most famously to make hats.",
+};
+const LEATHER = { name: "Leather", text: "Small accents in genuine leather." };
 const FIQUE = {
   name: "Fique",
   text: "A natural plant fiber drawn from the long leaves of the Furcraea plant, traditionally grown in Colombia and across the Andes.",
@@ -39,7 +50,20 @@ export const bags: readonly Bag[] = [
       { label: "Handle", value: "Tagua beads" },
       { label: "Finish", value: "Gold-plated accent and tassel" },
     ],
-    materials: [FIQUE, { name: "Plant dyes", text: "Ambar’s mustard color comes from plants." }, TAGUA, GOLD],
+    materials: [
+      FIQUE,
+      { name: "Plant dyes", text: "Ambar’s mustard color comes from plants." },
+      { name: "Cotton", text: "A soft cotton lining." },
+      TAGUA,
+      LEATHER,
+      GOLD,
+    ],
+    size: [
+      { label: "Body", value: "7 in long, 6.9 in wide (18 × 17.5 cm)" },
+      { label: "Diameter", value: "4 in (10 cm)" },
+      { label: "Handle", value: "5 in high (13 cm)" },
+      { label: "Total height", value: "18 in (46 cm)" },
+    ],
     seo: {
       title: "Ambar, Mustard Crochet Fique Handbag",
       description:
@@ -60,30 +84,31 @@ export const bags: readonly Bag[] = [
     slug: "frida",
     name: "Frida",
     color: "Fuchsia",
-    kind: "Fuchsia fique bucket bag",
+    kind: "Fuchsia iraca palm bucket bag",
     description:
-      "A roomy, lightweight bucket bag. A soft cotton lining draws closed at the top, and a strap of large beads drapes across the front.",
+      "A roomy, lightweight bucket bag, woven round from the base up. A soft cotton lining draws closed at the top, and a strap of large beads drapes across the front.",
     facts: [
-      { label: "Fiber", value: "Natural fique" },
+      { label: "Fiber", value: "Natural iraca palm" },
       { label: "Color", value: "Fuchsia, from plant dyes" },
       { label: "Strap", value: "Tagua beads" },
       { label: "Finish", value: "Gold-plated accent and cotton lining" },
     ],
     materials: [
-      FIQUE,
+      IRACA,
       { name: "Plant dyes", text: "Frida’s fuchsia color comes from plants." },
       { name: "Cotton", text: "A soft white cotton lining that draws closed at the top." },
       TAGUA,
+      LEATHER,
       GOLD,
     ],
     seo: {
-      title: "Frida, Fuchsia Crochet Fique Bucket Bag",
+      title: "Frida, Handwoven Iraca Palm Bucket Bag",
       description:
-        "Frida is a roomy fuchsia bucket bag crocheted by hand in Colombia from natural fique fiber, with plant dyes, a cotton lining and a tagua bead strap. Ships from Canada.",
+        "Frida is a roomy fuchsia bucket bag woven by hand in Colombia from natural iraca palm, with plant dyes, a cotton lining and a tagua bead strap. Ships from Canada.",
     },
     image: {
       src: "/MainC.jpg",
-      alt: "Frida, a fuchsia fique bucket bag with a white cotton lining and a strap of large polished beads",
+      alt: "Frida, a fuchsia bucket bag woven from iraca palm, with a white cotton lining and a strap of large polished beads",
     },
     etsyUrl: "https://www.etsy.com/ca/listing/4619057397/handwoven-iraca-palm-bag-fuchsia-summer",
   },

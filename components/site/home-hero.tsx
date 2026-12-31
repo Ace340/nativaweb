@@ -131,7 +131,7 @@ export function HomeHero() {
             <Wordmark withEmblem />
           </div>
         </div>
-        <h1 id="hero-title" data-rise>Handbags crocheted by hand in Colombia.</h1>
+        <h1 id="hero-title" data-rise>Handbags made by hand in Colombia.</h1>
         <p className="nv-lead" data-rise>Slow-made with intention, shaped by ancestral hands.</p>
         <div className="nv-actions" data-rise>
           <a href="#products" className="nv-btn">See the bags</a>
@@ -145,7 +145,7 @@ export function HomeHero() {
           <div className="nv-print-img">
             <Image
               src="/MainC.jpg"
-              alt="Frida, a fuchsia bucket bag made with fique fiber, with a strap of large polished beads"
+              alt="Frida, a fuchsia bucket bag made with iraca palm, with a strap of large polished beads"
               fill
               loading="eager"
               fetchPriority="high"
@@ -154,7 +154,7 @@ export function HomeHero() {
           </div>
           <figcaption>
             <span>Frida</span>
-            <span>Made with fique fiber</span>
+            <span>Made with iraca palm</span>
           </figcaption>
         </figure>
       </div>

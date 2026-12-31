@@ -73,7 +73,12 @@ export function ArtisanSection() {
               },
               invalidateOnRefresh: true,
               scrub: 0.4,
-              onRefresh: lay,
+              // Arriving here from another page finishes the thread during a refresh,
+              // which reports no update, so the photograph has to be brought up here too.
+              onRefresh(self) {
+                lay();
+                if (self.progress >= entry) reveal.play();
+              },
             },
           },
         );
@@ -88,7 +93,7 @@ export function ArtisanSection() {
         <h2 id="artisan-title" className="nv-h2" data-line>Doña Angélica</h2>
         <p className="nv-artisan-role" data-line>Master Artisan from Cali, Colombia</p>
         <p data-line>
-          She crochets every Nativa bag herself, one at a time, the way her family did before her. The small variations you
+          She makes every Nativa bag herself, one at a time, the way her family did before her. The small variations you
           find in each one are her signature.
         </p>
         <Link href="/artisan" className="nv-btn" data-line>Read her story</Link>

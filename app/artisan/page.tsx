@@ -9,9 +9,9 @@ import { config } from "@/lib/config";
 import { isShopEnabled } from "@/lib/flags";
 import { SITE_NAME } from "@/lib/site";
 
-const title = "Doña Angélica, Crochet Artisan from Cali, Colombia";
+const title = "Doña Angélica, Master Artisan from Cali, Colombia";
 const description =
-  "Meet Doña Angélica, who crochets every Nativa bag by hand, a craft her family practiced before her. And meet her materials: fique fiber, tagua and plant dyes.";
+  "Meet Doña Angélica, who makes every Nativa bag by hand, a craft her family practiced before her. And meet her materials: fique, iraca palm, tagua and plant dyes.";
 const portrait = {
   src: "/angelica-portrait.jpg",
   alt: "Doña Angélica smiling, with a crochet hook and natural fiber in her hands",
@@ -52,7 +52,11 @@ const HANDS = [
 const MATERIALS = [
   {
     name: "Fique",
-    text: "A strong natural fiber from the long leaves of the Furcraea plant, native to the Andes. In Colombia it has long been made into nets, hammocks, sacks and bags.",
+    text: "A strong natural fiber from the long leaves of the Furcraea plant, native to the Andes. In Colombia it has long been made into nets, hammocks, sacks and bags. She crochets Ambar with it.",
+  },
+  {
+    name: "Iraca palm",
+    text: "A fine, flexible fiber from the young leaves of the iraca palm, worked in southern Colombia since before colonial times and best known for its hats. She weaves Frida from it.",
   },
   {
     name: "Plant dyes",
@@ -77,7 +81,7 @@ export default function ArtisanPage() {
           <div>
             <h1 id="maker-title">Doña Angélica</h1>
             <p className="nv-maker-role">Master Artisan from Cali, Colombia</p>
-            <p>Every Nativa bag passes through one pair of hands. Doña Angélica crochets each of them herself, from the first stitch to the last.</p>
+            <p>Every Nativa bag passes through one pair of hands. Doña Angélica makes each of them herself, from start to finish.</p>
           </div>
           <figure className="nv-print">
             <div className="nv-print-img">
@@ -92,7 +96,7 @@ export default function ArtisanPage() {
             <div>
               <h2 id="family-title" className="nv-h2">A craft her family handed down</h2>
               <p>This work is part of her heritage. Her family did it before her, and she carries the tradition on in every bag.</p>
-              <p>There are no machines. A hook, a length of fiber and time are enough, which is why no two bags are exactly alike.</p>
+              <p>There are no machines. Two hands, natural fiber and time are enough, which is why no two bags are exactly alike.</p>
             </div>
           </div>
         </section>

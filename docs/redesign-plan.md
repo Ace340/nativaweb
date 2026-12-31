@@ -23,7 +23,7 @@ First screen, the bags, how it's made, Doña Angélica, bags being worn, reviews
 - No prices on the site (ADR-0002, ADR-0003).
 - Real photographs lead; AI images only as mood pictures.
 - Reviews stay out until the owner confirms where each buyer got their bag. The Etsy shop had no sales or reviews on 30 December 2026, so none may be labelled an Etsy review. No job titles or scores.
-- Owner confirmed (31 December 2026): the bags are crocheted, not woven; Doña Angélica makes every one; the craft is a family heritage; she says making them makes her happy.
+- Owner confirmed (31 December 2026): Ambar is fique and Frida is iraca palm. Ambar is crocheted; Frida is woven. Doña Angélica makes every one; the craft is a family heritage; she says making them makes her happy.
 - Owner confirmed: made without machines, plant dyes, tagua beads, gold plating.
 
 ### Reviews on hold
@@ -32,9 +32,10 @@ First screen, the bags, how it's made, Doña Angélica, bags being worn, reviews
 - Jenny A.: "The details are impeccable. It's clear that a lot of thought and care went into the design."
 
 ## Making steps
-Both bags are fique (owner confirmed Frida on 30 December 2026; her Etsy listing still said iraca palm then).
+Ambar is fique, Frida is iraca palm (owner corrected this on 31 December 2026; an earlier "both fique" was a mistake).
 
-- Shared: cut leaves and extract fibre, wash and dry, spin, dye, crochet.
+- Shared: cut leaves, wash and dry, dye. Fique is also extracted and spun.
+- Ambar is crocheted; Frida is woven round from the base.
 - Ambar finish: beads, gold accent and tassel.
 - Frida finish: beads, cotton lining and gold accent.
 
@@ -48,6 +49,6 @@ Canada first, then the US, in English. Product Pages for each bag plus one artis
 - [x] Doña Angélica (her own words to be added when they arrive)
 - [x] Bags being worn, questions, closing and footer; Framer Motion removed
 - [ ] Reviews on the Landing Page (waiting on where each buyer got their bag)
-- [x] Product Pages for Ambar and Frida (sizes, shipping times and larger photos still to come)
-- [x] Artisan and materials page; "woven" changed to "crocheted" across the site
+- [x] Product Pages for Ambar and Frida (Ambar's size and the dispatch and returns terms come from Etsy; Frida's size and larger photos still to come)
+- [x] Artisan and materials page; Ambar described as crocheted, Frida as woven, the range as handmade
 - [ ] SEO and measuring

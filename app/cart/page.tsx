@@ -30,7 +30,7 @@ function EmptyCart() {
         Nothing here yet
       </h2>
       <p className="mt-4 text-base leading-relaxed text-[var(--text-muted)]">
-        Every bag is crocheted by hand in Colombia from natural fique fiber.
+        Every bag is made by hand in Colombia from natural fiber.
         Find the one that is yours.
       </p>
       <div className="mt-8">

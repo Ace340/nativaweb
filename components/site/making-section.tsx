@@ -11,20 +11,20 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 const STEPS: readonly { title: string; text: string; drawing: Drawing }[] = [
   {
     title: "Cut the leaves",
-    text: "Fique grows in the Andes. Its long leaves are cut, and the fiber inside is drawn out.",
+    text: "Ambar begins with fique, a fiber drawn from long Andean leaves. Frida begins with the young leaves of the iraca palm.",
     drawing: drawings.plant,
   },
   { title: "Wash and dry", text: "The raw fiber is washed, then hung until it dries.", drawing: drawings.drying },
-  { title: "Spin the thread", text: "The dry fiber is twisted by hand into thread.", drawing: drawings.spinning },
+  { title: "Spin the thread", text: "Fique is twisted by hand into thread for Ambar. Iraca stays in long, fine strands for Frida.", drawing: drawings.spinning },
   {
     title: "Dye with plants",
-    text: "Plant dyes turn the thread mustard for Ambar and fuchsia for Frida.",
+    text: "Plant dyes turn the fique mustard for Ambar and the iraca fuchsia for Frida.",
     drawing: drawings.dyeing,
   },
   {
-    title: "Crochet the bag",
-    text: "Row by row, the bag takes shape. Small variations in the stitches are Doña Angélica’s signature.",
-    drawing: drawings.crocheting,
+    title: "Crochet and weave",
+    text: "Ambar is crocheted in rows of small shells. Frida is woven round and round, from the base up.",
+    drawing: drawings.shaping,
   },
   {
     title: "Finish by hand",

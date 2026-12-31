@@ -12,9 +12,9 @@ const onest = Onest({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: `${SITE_NAME} | Crocheted by Hand in Colombia`, template: `%s | ${SITE_NAME}` },
+  title: { default: `${SITE_NAME} | Handmade in Colombia`, template: `%s | ${SITE_NAME}` },
   description:
-    "Handbags crocheted by hand in Colombia from natural fique fiber, colored with plant dyes and finished with tagua beads. Ships from Canada.",
+    "Handbags made by hand in Colombia from natural fique and iraca palm, colored with plant dyes and finished with tagua beads. Ships from Canada.",
 };
 
 export default function RootLayout({
