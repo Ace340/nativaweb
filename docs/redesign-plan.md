@@ -22,7 +22,7 @@ First screen, the bags, how it's made, Doña Angélica, bags being worn, reviews
 - Durability wording: light to moderate use.
 - No prices on the site (ADR-0002, ADR-0003).
 - Real photographs lead; AI images only as mood pictures.
-- Reviews stay out until the owner confirms where each buyer got their bag. The Etsy shop had no sales or reviews on 30 December 2026, so none may be labelled an Etsy review. No job titles or scores.
+- Silvia, Veronica and Jenny bought their bags on Amazon, where Nativa used to sell (owner, 31 December 2026). Their reviews stay out until each buyer, or the owner on their behalf, confirms the words may be used here. Label them as Amazon purchases, never as Etsy reviews. No job titles or scores.
 - Owner confirmed (31 December 2026): Ambar is fique and Frida is iraca palm. Ambar is crocheted; Frida is woven. Doña Angélica makes every one; the craft is a family heritage; she says making them makes her happy.
 - Owner confirmed: made without machines, plant dyes, tagua beads, gold plating.
 
@@ -45,12 +45,14 @@ Canada first, then the US, in English. Product Pages for each bag plus one artis
 ## Order of work
 - [x] First screen, logo reveal, menu, favicon
 - [x] The two bags: thread, swing tags, prints that trade places
-- [x] How it's made (steps still to be confirmed with Doña Angélica before launch)
+- [x] How it's made (steps confirmed by the owner)
 - [x] Doña Angélica (her own words to be added when they arrive)
 - [x] Bags being worn, questions, closing and footer; Framer Motion removed
-- [ ] Reviews on the Landing Page (waiting on where each buyer got their bag)
+- [ ] Reviews on the Landing Page (waiting on permission to use the words)
 - [x] Product Pages for Ambar and Frida (Ambar's size and the dispatch and returns terms come from Etsy; Frida's size and larger photos still to come)
 - [x] Artisan and materials page; Ambar described as crocheted, Frida as woven, the range as handmade
 - [x] SEO: sitemap, robots, structured data (no price, ADR-0003), sharing images, lighter photos
-- [ ] Measuring: Vercel Web Analytics, and Search Console after launch
-- [ ] Delete unused files in `public/` (waiting on the owner): gallery4.png, gallery5.svg, hero.svg and five Next.js template icons
+- [x] Vercel Web Analytics in the code; the owner still has to switch it on in the Vercel dashboard
+- [ ] Settle the hosting plan before launch (owner)
+- [ ] Search Console, after launch
+- [x] Delete unused files in `public/`

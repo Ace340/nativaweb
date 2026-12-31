@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Onest } from "next/font/google";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -28,7 +29,11 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${onest.variable} h-full antialiased bg-[var(--page-bg)]`}
     >
-      <body className="min-h-full text-[var(--text-primary)]">{children}</body>
+      <body className="min-h-full text-[var(--text-primary)]">
+        {children}
+        {/* Visitor counts. Served by Vercel itself, so only on a Vercel build. */}
+        {process.env.VERCEL ? <Analytics /> : null}
+      </body>
     </html>
   );
 }
