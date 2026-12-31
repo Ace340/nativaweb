@@ -1,5 +1,3 @@
-import type { Product } from "@/components/product-card";
-
 const NAV_LINKS = [
   { label: "Shop", href: "/shop" },
   { label: "Gallery", href: "#gallery" },
@@ -22,41 +20,6 @@ export function getNavLinks(shopEnabled: boolean): readonly NavLink[] {
   }
   return NAV_LINKS.filter((link) => link.href !== "/shop");
 }
-
-export const products: Product[] = [
-  {
-    id: "ambar-bag",
-    name: "Ambar Handbag",
-    description:
-      "Crafted in Colombia with traditional techniques, this unique handbag features natural fique fiber and plant-based mustard dyes.",
-    benefits: [
-      "Handwoven by skilled artisans in Colombia.",
-      "Sustainable materials and eco-friendly dyeing process.",
-      "Unique pattern created through traditional weaving methods.",
-    ],
-    image:
-      "/ambar-front.jpg",
-    accent: "Golden style",
-    etsyUrl:
-      "https://www.etsy.com/ca/listing/4619081135/mustard-handwoven-fique-handbag-artisan",
-  },
-  {
-    id: "frida-bag",
-    name: "Frida Handbag",
-    description:
-      "Features a stunning fuchsia pink color achieved through plant-based dyes, showcasing the distinctive woven texture and organic beauty of natural fique fiber.",
-    benefits: [
-      "Soft cotton fabric interior lining for refined elegance.",
-      "Spacious handbag with relaxed silhouette and lightweight construction.",
-      "Stunning fuchsia pink color achieved through plant-based dyes, organic beauty of natural fique fiber.",
-    ],
-    image:
-      "/MainC.jpg",
-    accent: "Pink passion",
-    etsyUrl:
-      "https://www.etsy.com/ca/listing/4619057397/handwoven-iraca-palm-bag-fuchsia-summer",
-  },
-];
 
 export const benefits = [
   {

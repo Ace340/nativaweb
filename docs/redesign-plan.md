@@ -37,6 +37,7 @@ Canada first, then the US, in English. Product Pages for each bag plus one artis
 
 ## Order of work
 - [x] First screen, logo reveal, menu, favicon
+- [x] The two bags: thread, swing tags, prints that trade places
 - [ ] Rest of the Landing Page
 - [ ] Product Pages, artisan and materials page
 - [ ] SEO and measuring

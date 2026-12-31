@@ -141,7 +141,7 @@ export function HomeHero() {
 
       <div className="nv-print-wrap">
         <div className="nv-print-shape" aria-hidden="true" data-slide />
-        <figure className="nv-print" data-slide>
+        <figure className="nv-print" data-slide data-thread-start>
           <div className="nv-print-img">
             <Image
               src="/MainC.jpg"

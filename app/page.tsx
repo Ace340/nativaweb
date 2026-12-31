@@ -1,6 +1,6 @@
 import { HomeHero } from "@/components/site/home-hero";
 import { SiteNav } from "@/components/site/site-nav";
-import { ProductsSection } from "@/components/landing/sections/products-section";
+import { BagsSection } from "@/components/site/bags-section";
 import { BentoGallerySection } from "@/components/landing/sections/bento-gallery-section";
 import { BenefitsSection } from "@/components/landing/sections/benefits-section";
 import { SocialMediaSection } from "@/components/landing/sections/social-media-section";
@@ -20,12 +20,12 @@ export default function Home() {
     <div className="nv">
       <SiteNav shopEnabled={shopEnabled} logoDocks />
       <HomeHero />
+      <BagsSection shopEnabled={shopEnabled} />
     </div>
     {/* Sections below still wear the previous design; they are replaced next. */}
     <div className="relative overflow-hidden bg-[var(--page-bg)] text-[var(--text-primary)]">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(216,187,124,0.28),transparent_45%)]" />
       <main className="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-24 px-6 py-10 pb-20 lg:px-8">
-        <ProductsSection shopEnabled={shopEnabled} />
         <BentoGallerySection />
         <BenefitsSection />
         <SocialMediaSection />
