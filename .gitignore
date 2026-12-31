@@ -20,3 +20,5 @@ dist/
 .opencode/
 .tmp/
 install.sh
+# Original photos (web versions live in public/)
+photos-original/

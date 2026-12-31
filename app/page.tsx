@@ -1,9 +1,8 @@
-import { LandingNavbar } from "@/components/landing/navbar";
-import { HeroSection } from "@/components/landing/sections/hero-section";
+import { HomeHero } from "@/components/site/home-hero";
+import { SiteNav } from "@/components/site/site-nav";
 import { ProductsSection } from "@/components/landing/sections/products-section";
 import { BentoGallerySection } from "@/components/landing/sections/bento-gallery-section";
 import { BenefitsSection } from "@/components/landing/sections/benefits-section";
-import { TestimonialsSection } from "@/components/landing/sections/testimonials-section";
 import { SocialMediaSection } from "@/components/landing/sections/social-media-section";
 import { FAQSection } from "@/components/landing/sections/faq-section";
 import { ArtisanSection } from "@/components/landing/sections/artisan-section";
@@ -17,15 +16,18 @@ export default function Home() {
   const shopEnabled = isShopEnabled();
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[var(--page-bg)] text-[var(--text-primary)]">
-      <LandingNavbar shopEnabled={shopEnabled} />
+    <>
+    <div className="nv">
+      <SiteNav shopEnabled={shopEnabled} logoDocks />
+      <HomeHero />
+    </div>
+    {/* Sections below still wear the previous design; they are replaced next. */}
+    <div className="relative overflow-hidden bg-[var(--page-bg)] text-[var(--text-primary)]">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(216,187,124,0.28),transparent_45%)]" />
       <main className="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-24 px-6 py-10 pb-20 lg:px-8">
-        <HeroSection />
         <ProductsSection shopEnabled={shopEnabled} />
         <BentoGallerySection />
         <BenefitsSection />
-        <TestimonialsSection />
         <SocialMediaSection />
         <FAQSection />
         <ArtisanSection />
@@ -34,5 +36,6 @@ export default function Home() {
       <CTASection />
       <FooterSection shopEnabled={shopEnabled} />
     </div>
+    </>
   );
 }

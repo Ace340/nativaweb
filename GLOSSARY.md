@@ -1,8 +1,22 @@
 # GLOSSARY.md
 
-The domain language of NTV's bag business: the catalog, its sales channels, and the current phase in which the website hands online sales off to Etsy while the Direct Channel is being built up.
+The domain language of Nativa's bag business: the catalog, its sales channels, and the current phase in which the website hands online sales off to Etsy while the Direct Channel is being built up.
 
 ## Language
+
+### Brand
+
+**Nativa**:
+The brand name customers see, matching the logo wordmark.
+_Avoid_: Naitive, Naitive Handcrafted, Naitive Handbags
+
+**NTV**:
+The short form of **Nativa**, used where the full name does not fit, chiefly inside the **Emblem**.
+_Avoid_: using NTV as the main name in running text
+
+**Emblem**:
+The brand's symbol: a circle with one square corner, holding "ntv".
+_Avoid_: icon, badge, logo (the logo is the **Nativa** wordmark)
 
 ### Catalog
 
@@ -47,7 +61,7 @@ Online selling through Etsy listings, with Etsy hosting checkout, payment, and o
 _Avoid_: Etsy shop, Etsy store, marketplace
 
 **Direct Channel**:
-Selling on the NTV website itself with Shopify-hosted checkout, in CAD, shipping from Canada. In development and dormant on the live site; released when Inventory arrives.
+Selling on the Nativa website itself with Shopify-hosted checkout, in CAD, shipping from Canada. In development and dormant on the live site; released when Inventory arrives.
 _Avoid_: online store, website sales
 
 **Fair Sales**:
@@ -67,3 +81,7 @@ _Avoid_: migration, phased rollout
 **Landing Page**:
 The story-driven homepage. Previews the Catalog and links buyers to the Etsy Channel.
 _Avoid_: home page, front page
+
+**Product Page**:
+The page telling one **Product**'s story and linking buyers to its **Etsy Channel** listing. Exists during the **Transition**, separately from the **Direct Channel**'s shop pages.
+_Avoid_: shop page, listing, detail page

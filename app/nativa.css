@@ -1,0 +1,171 @@
+/* Nativa design system: Atelier's calm in the brand's own colours.
+   Lime and gold are never text on paper (contrast 1.1 and 1.6). */
+:root {
+  --nv-paper: #f4efe5;
+  --nv-paper-deep: #e9e1d1;
+  --nv-card: #fbf8f1;
+  --nv-ink: #2c3c14;
+  --nv-ink-soft: #4b5836;
+  --nv-wood: #634727;
+  --nv-gold: #d8bb7c;
+  --nv-lime: #d3ea94;
+  --nv-rule: #d8cfbc;
+  --nv-gutter: clamp(1.25rem, 4vw, 4rem);
+  --nv-nav-h: 4.5rem;
+  --nv-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --nv-fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .16 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+
+html {
+  scroll-padding-top: calc(var(--nv-nav-h) + 1rem);
+}
+
+.nv {
+  overflow-x: clip;
+  background: var(--nv-paper);
+  color: var(--nv-ink);
+}
+
+.nv :focus-visible {
+  outline: 2px solid var(--nv-ink);
+  outline-offset: 4px;
+}
+
+/* Controls */
+.nv-btn {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1.75rem;
+  border: 1px solid var(--nv-ink);
+  border-radius: 3px;
+  color: var(--nv-ink);
+  transition: background-color 220ms var(--nv-ease), color 220ms var(--nv-ease);
+}
+.nv-btn:hover { background: var(--nv-ink); color: var(--nv-paper); }
+.nv-btn:active { background: var(--nv-wood); border-color: var(--nv-wood); color: var(--nv-paper); }
+.nv-btn-sm { min-height: 2.75rem; padding: 0 1.1rem; font-size: 0.9375rem; }
+
+.nv-link {
+  text-decoration: underline;
+  text-decoration-color: var(--nv-gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+  transition: text-decoration-color 220ms var(--nv-ease);
+}
+.nv-link:hover { text-decoration-color: var(--nv-ink); }
+
+/* Navigation */
+.nv-nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  border-bottom: 1px solid transparent;
+  transition: background-color 220ms var(--nv-ease), border-color 220ms var(--nv-ease);
+}
+.nv-nav[data-docked="true"], .nv-nav[data-open="true"] {
+  background: var(--nv-paper);
+  border-color: var(--nv-rule);
+}
+.nv-nav-row {
+  display: flex;
+  height: var(--nv-nav-h);
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-inline: var(--nv-gutter);
+}
+.nv-nav-logo { display: block; width: 6.8rem; flex-shrink: 0; }
+.nv-nav[data-docked="false"] .nv-nav-logo { visibility: hidden; }
+.nv-nav-links { display: none; gap: 2.25rem; font-size: 0.9375rem; }
+.nv-nav-links a, .nv-menu a { transition: color 120ms var(--nv-ease); }
+.nv-nav-links a:hover, .nv-menu a:hover { color: var(--nv-wood); }
+.nv-nav-end { display: flex; align-items: center; gap: 0.5rem; }
+.nv-menu-btn { min-height: 2.75rem; padding: 0 0.75rem; font-size: 0.9375rem; cursor: pointer; }
+.nv-menu { padding: 0.5rem var(--nv-gutter) 1.5rem; font-size: 1.375rem; }
+.nv-menu a { display: block; padding: 0.75rem 0; border-top: 1px solid var(--nv-rule); }
+@media (min-width: 56rem) {
+  .nv-nav-links { display: flex; }
+  .nv-menu-btn, .nv-menu { display: none; }
+}
+
+/* Wordmark */
+.nv-wordmark { display: block; width: 100%; height: auto; overflow: visible; fill: currentColor; }
+
+/* First screen */
+.nv-hero {
+  display: grid;
+  gap: 3.5rem;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding: calc(var(--nv-nav-h) + 3.5rem) var(--nv-gutter) 4rem;
+}
+.nv-dock { width: min(66vw, 17rem); }
+.nv-dock-move { position: relative; z-index: 50; transform-origin: 0 0; pointer-events: none; }
+.nv-hero h1 {
+  margin-top: 2.75rem;
+  font-size: clamp(2.375rem, 10vw, 3.25rem);
+  font-weight: 300;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.nv-lead {
+  margin-top: 1.5rem;
+  max-width: 30ch;
+  color: var(--nv-ink-soft);
+  font-size: 1.1875rem;
+  line-height: 1.5;
+}
+.nv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 2.25rem; }
+
+/* The framed print, hung over the Emblem's shape */
+.nv-print-wrap { position: relative; width: min(100%, 27rem); margin-inline: auto; }
+.nv-print-shape {
+  position: absolute;
+  top: -9%;
+  right: -12%;
+  width: 92%;
+  aspect-ratio: 1;
+  border-radius: 50% 0 50% 50%;
+  background: var(--nv-gold);
+}
+.nv-print {
+  position: relative;
+  padding: 0.75rem 0.75rem 0;
+  background: var(--nv-fibre), var(--nv-card);
+  box-shadow: 0 0 0 1px rgb(99 71 39 / 0.06), 3px 8px 14px -6px rgb(68 48 24 / 0.18), 14px 36px 64px -28px rgb(68 48 24 / 0.38);
+}
+.nv-print-img { position: relative; aspect-ratio: 9 / 10; overflow: hidden; }
+.nv-print-img img { object-fit: cover; object-position: 50% 28%; }
+.nv-print figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 0.15rem 1rem;
+  font-size: 0.9375rem;
+}
+.nv-print figcaption span + span { color: var(--nv-wood); }
+
+@media (min-width: 56rem) {
+  .nv-hero {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 6rem);
+    min-height: 100svh;
+    padding-block: calc(var(--nv-nav-h) + 2rem) 3rem;
+  }
+  .nv-dock { width: min(36vw, 34rem, 62svh); }
+  .nv-hero h1 { margin-top: clamp(2rem, 7svh, 4rem); font-size: clamp(2.75rem, min(4.7vw, 9svh), 4.5rem); }
+  .nv-print-wrap { width: min(100%, 29rem, 62svh); margin-right: 7%; }
+}
+
+/* Logo reveal. An inline script marks the first visit before paint; without it
+   (or without scripting) everything below is simply visible. */
+.nv-outline { opacity: 0; fill: none; stroke: currentColor; stroke-width: 12; }
+[data-intro="play"] .nv-hero :is(.nv-letter, [data-rise], [data-slide]) {
+  opacity: 0;
+  animation: nv-failsafe 1ms 5s forwards;
+}
+@keyframes nv-failsafe { to { opacity: 1; } }

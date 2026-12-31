@@ -5,7 +5,6 @@ const NAV_LINKS = [
   { label: "Gallery", href: "#gallery" },
   { label: "Products", href: "#products" },
   { label: "Benefits", href: "#benefits" },
-  { label: "Testimonials", href: "#testimonials" },
   { label: "FAQ", href: "#faq" },
   { label: "Artisan", href: "#artisan" },
 ] as const;
@@ -45,11 +44,11 @@ export const products: Product[] = [
     id: "frida-bag",
     name: "Frida Handbag",
     description:
-      "Features a stunning fuchsia pink color achieved through plant-based dyes, showcasing the distinctive woven texture and organic beauty of natural iraca palm material.",
+      "Features a stunning fuchsia pink color achieved through plant-based dyes, showcasing the distinctive woven texture and organic beauty of natural fique fiber.",
     benefits: [
       "Soft cotton fabric interior lining for refined elegance.",
       "Spacious handbag with relaxed silhouette and lightweight construction.",
-      "Stunning fuchsia pink color achieved through plant-based dyes, organic beauty of natural iraca palm material.",
+      "Stunning fuchsia pink color achieved through plant-based dyes, organic beauty of natural fique fiber.",
     ],
     image:
       "/MainC.jpg",

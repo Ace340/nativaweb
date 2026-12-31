@@ -15,8 +15,8 @@ export const config = {
     oauthUrl: "https://api.instagram.com/oauth",
   },
   socialMedia: {
-    instagramHandle: process.env.INSTAGRAM_HANDLE || "your-handmade-bags",
-    instagramUrl: `https://www.instagram.com/${process.env.INSTAGRAM_HANDLE || "your-handmade-bags"}`,
+    instagramHandle: process.env.INSTAGRAM_HANDLE || "ntv.nativa",
+    instagramUrl: `https://www.instagram.com/${process.env.INSTAGRAM_HANDLE || "ntv.nativa"}`,
   },
   cache: {
     instagramPostsDuration: 1000 * 60 * 60, // 1 hour in milliseconds
